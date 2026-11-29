@@ -31,7 +31,7 @@
 - [7. Repository & Project Structure](#7-repository--project-structure)
 - [8. Getting Started & Installation](#8-getting-started--installation)
   - [8.1 Frontend Setup (Vite + React)](#81-frontend-setup-vite--react)
-  - [8.2 Smart Contract Setup (Foundry & Hardhat)](#82-smart-contract-setup-foundry--hardhat)
+  - [8.2 Smart Contract Setup (Hardhat)](#82-smart-contract-setup-hardhat)
 - [9. Aevum Helper SDK (`src/lib/aevum/`)](#9-aevum-helper-sdk-srclibaevum)
 - [10. Aevum-Specific Engineering Notes](#10-aevum-specific-engineering-notes)
 - [11. Tech Stack](#11-tech-stack)
@@ -220,9 +220,25 @@ function mint(address recipient, uint256 amount)
 }
 ```
 
+**Supported Standard ERC-20 Operations:** `transfer()`, `approve()`, `transferFrom()`, `balanceOf()`, `totalSupply()`, `decimals()`.
+
+**Deployment History (Chain ID `44005`):**
+
+| Deployment Module | Contract Address | Status |
+| :--- | :--- | :--- |
+| **CreditTokenShanghai** | `0xa052d0744F093ff0175177C9370f806308d825c9` | **Active Reference Deployment** |
+| CreditTokenDeployer | `0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` | Previous Dev Deployment |
+| CreditTokenModule | `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C` | Previous Dev Deployment |
+
+- **Deployment Artifacts:** Recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and `artifacts/build-info/`.
+- **Disclaimer:** `CreditToken (CRDT)` is a development token for testing and does not represent redeemable USD value. Stablecoin payments in QPay use **`tUSD8`**.
+</details>
+
 ### 6.2 UserAccount (`UserAccount.sol`) — On-Chain Identity & Access
 
 Provides an on-chain user registration and account management layer to associate wallet addresses with registered accounts and gate protected application functions.
+
+- **Deployed Address (QDay Aevum Testnet — Chain ID `44005`):** [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
 
 | Functionality | Description |
 | :--- | :--- |
@@ -249,20 +265,6 @@ function register() external {
 ```
 
 > *Note: This snippet illustrates the intended permissionless registration pattern. Administrative functions use separate owner-only access controls.*
-</details>
-
-**Supported Standard ERC-20 Operations:** `transfer()`, `approve()`, `transferFrom()`, `balanceOf()`, `totalSupply()`, `decimals()`.
-
-**Deployment History (Chain ID `44005`):**
-
-| Deployment Module | Contract Address | Status |
-| :--- | :--- | :--- |
-| **CreditTokenShanghai** | `0xa052d0744F093ff0175177C9370f806308d825c9` | **Active Reference Deployment** |
-| CreditTokenDeployer | `0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` | Previous Dev Deployment |
-| CreditTokenModule | `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C` | Previous Dev Deployment |
-
-- **Deployment Artifacts:** Recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and `artifacts/build-info/`.
-- **Disclaimer:** `CreditToken (CRDT)` is a development token for testing and does not represent redeemable USD value. Stablecoin payments in QPay use **`tUSD8`**.
 </details>
 
 ---
@@ -308,12 +310,11 @@ Qpay/
 │       ├── Receive.tsx               # QR code + copy address
 │       └── Account.tsx               # Wallet manager (create / connect / export)
 │
-└── contracts/ (hardhat-qpay/)        # Smart contract development & deployment workspace
+└── contracts/ (hardhat-qpay/)        # Hardhat smart contract development & deployment workspace
     ├── contracts/
     │   ├── UserAccount.sol           # On-chain user registration & account state
     │   └── CreditToken.sol           # P2P payment & development ERC-20 token (CRDT)
-    ├── script/ & ignition/
-    │   ├── Deploy.s.sol              # Foundry deployment script
+    ├── ignition/
     │   ├── modules/
     │   │   ├── CreditTokenDeployer.ts
     │   │   └── CreditTokenShanghai.ts
@@ -322,6 +323,7 @@ Qpay/
     │           ├── artifacts/
     │           ├── build-info/
     │           └── deployed_addresses.json
+    ├── scripts/                      # Hardhat deployment & utility scripts
     ├── test/                         # Automated smart contract tests
     └── hardhat.config.ts             # Hardhat configuration for QDay Testnet
 ```
@@ -334,7 +336,7 @@ Qpay/
 
 - **Node.js** `v22+` and `npm` (or `pnpm` / `yarn`)
 - **Git** and **MetaMask** (or use QPay's built-in browser wallet)
-- **Foundry** (`forge`) and/or **Hardhat** (for smart contract compilation and deployment)
+- **Hardhat** (for smart contract compilation, testing, and Hardhat Ignition deployment)
 - **Testnet Tokens:** Join the [QDay Discord](https://discord.gg/bYPhjmrSfK), verify your account, and run `/faucet <address>` to receive `1 tQDAY` + `5 tUSD8`.
 
 ### 8.1 Frontend Setup (Vite + React)
@@ -367,10 +369,9 @@ npm run preview     # Preview production build locally
 npm run deploy      # Build and push to gh-pages branch
 ```
 
-### 8.2 Smart Contract Setup (Foundry & Hardhat)
+### 8.2 Smart Contract Setup (Hardhat)
 
-> **Security Warning:** Never commit private keys or seed phrases to Git. Store secrets using Foundry keystores (`--account`) or Hardhat Keystore (`npx hardhat vars set`).
-
+> **Security Warning:** Never commit private keys or seed phrases to Git. Store secrets using Hardhat Keystore (`npx hardhat vars set`).
 
 ## Active & Planned Contracts (QDay Aevum Testnet — Chain ID `44005`)
 
@@ -381,12 +382,29 @@ npm run deploy      # Build and push to gh-pages branch
 | Contract | Status | Address | Deployment & Owner Details |
 | :--- | :--- | :--- | :--- |
 | **`CreditToken` (`CRDT`)** | **Active Reference Deployment** (`CreditTokenShanghai`) | [`0xa052d0744F093ff0175177C9370f806308d825c9`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9) | Deployed via Hardhat Ignition (`CreditTokenShanghai.ts`) on QDay Aevum Testnet. Initial `1,000,000 CRDT` minted to the deployer; additional `mint()` calls restricted to `onlyOwner`. |
-| **`UserAccount` (`UserAccount.sol`)** | **Planned Future Deployment** | *Not yet deployed — address TBD* | Will be deployed via Hardhat / Hardhat Ignition to QDay Aevum Testnet (`Chain ID: 44005`). Supports permissionless `register()` for users, with administrative controls isolated under the deployer `owner`. |
+| **`UserAccount` (`UserAccount.sol`)** | **Deployed on Testnet** | [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) | Deployed via Hardhat / Hardhat Ignition to QDay Aevum Testnet (`Chain ID: 44005`). Supports permissionless `register()` for users, with administrative controls isolated under the deployer `owner`. |
 
 ### Deployment Notes
 
 - **Current Deployment (`CreditToken`):** `0xa052d0744F093ff0175177C9370f806308d825c9` is the active reference deployment (`CreditTokenShanghai`), superseding earlier development deployments (`0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` and `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C`). Deployment records are stored in `ignition/deployments/chain-44005/deployed_addresses.json`.
-- **Future Deployment (`UserAccount`):** Once `UserAccount.sol` is finalized and deployed via Hardhat Ignition on QDay Aevum Testnet (`Chain ID: 44005`), its contract address will be recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and added above, with administrative functions governed by the deploying `owner` wallet.
+- **Deployed `UserAccount`:** Deployed on QDay Aevum Testnet (`Chain ID: 44005`) at [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) via Hardhat / Hardhat Ignition, with administrative functions governed by the deploying `owner` wallet.
+
+**Compile & Deploy with Hardhat:**
+
+Configure the required Hardhat variables (`QDAY_RPC_TESTNET` and `TESTNET_PRIVATE_KEY`), then run:
+
+```bash
+# Compile contracts (Solidity 0.8.39, Shanghai EVM)
+npx hardhat compile
+
+# Deploy CreditToken via Hardhat Ignition
+npx hardhat ignition deploy ./ignition/modules/CreditTokenShanghai.ts --network qdayTestnet
+
+# Inspect deployed addresses
+cat ignition/deployments/chain-44005/deployed_addresses.json
+```
+
+---
 
 ## 9. Aevum Helper SDK (`src/lib/aevum/`)
 
@@ -452,7 +470,7 @@ const logs = await getLogsChunked(publicClient, {
 | **EVM: Shanghai** | No Cancun opcodes. Do not use `MCOPY`, `TSTORE`, `TLOAD`, or OpenZeppelin `*Transient` contracts. |
 | **Log Limit** | `eth_getLogs` allows a max of 1,000 blocks per RPC call — always use `getLogsChunked`. |
 | **No WebSocket** | Poll using `http()` transport; `watchContractEvent` over WebSocket will not connect. |
-| **Legacy Transactions** | Submit Type-0 transactions (`--legacy` in Foundry or `type: "legacy"` in `viem`). |
+| **Legacy Transactions** | Submit Type-0 transactions (`type: "legacy"` in `viem` / Hardhat network config). |
 | **Explorer Verification** | Automated explorer verification is not yet available — link the GitHub repository, commit hash, and `artifacts/build-info/` Standard JSON Input in challenge submissions. |
 | **Gas & Token Faucet** | Join [QDay Discord](https://discord.gg/bYPhjmrSfK), verify, and run `/faucet <address>` for `1 tQDAY` + `5 tUSD8`. |
 
@@ -469,7 +487,7 @@ const logs = await getLogsChunked(publicClient, {
 | **Wallet Integration** | `metamask` |
 | **Chain Helpers** | `@/lib/aevum` (vendored from Aevum Starter Kit) |
 | **Smart Contracts** | Solidity (`^0.8.24` / `0.8.39`, Shanghai EVM), OpenZeppelin |
-| **Contract Tooling** | Hardhat Ignition |
+| **Contract Tooling** | Hardhat & Hardhat Ignition |
 | **Deployment** | GitHub Pages (Frontend), QDay Aevum Testnet (Contracts) |
 
 ---
@@ -493,16 +511,16 @@ const logs = await getLogsChunked(publicClient, {
 | **Open-Source Codebase** | Public GitHub repository ([rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)) |
 | **Aevum Integration** | Native QDay Aevum Testnet (`Chain ID: 44005`) |
 | **Stablecoin Payments** | Gasless `tUSD8` P2P transfers via EIP-3009 (`CreditToken.sol`) |
-| **Smart Contracts** | `UserAccount.sol`, and `CreditToken.sol` (`CRDT`) |
-| **Live Deployment** | `CreditToken` deployed (`0xa052d0744F093ff0175177C9370f806308d825c9`) + Foundry deployment scripts for `UserAccount.sol` |
-| **Simple Interface** | Mobile-first, Venmo-style DApp with in-browser wallet creation + chrome extension mode |
+| **Smart Contracts** | `UserAccount.sol` ([`0x07f9941C...`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)) and `CreditToken.sol` ([`0xa052d074...`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)) |
+| **Live Deployment** | `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) & `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) deployed via Hardhat on QDay Aevum Testnet |
+| **Simple Interface** | Mobile-first, Venmo-style DApp with in-browser wallet creation + MetaMask / chrome extension mode |
 | **Documentation** | Comprehensive architecture, SDK, and setup guide (this README) |
 
 ### Development Roadmap
 
-- [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` on Shanghai EVM, configure Hardhat & Foundry for QDay Testnet, and architect `UserAccount` and `CreditToken`.
+- [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet.
 - [x] **Phase 2 — Mobile-First DApp & Gasless UX:** Implement in-browser encrypted wallet creation, MetaMask connection, EIP-3009 `tUSD8` transfers, QR code receiving, and chunked on-chain activity feeds.
-- [ ] **Phase 3 — Unified Identity & Relayer Deployment:** Deploy `UserAccount.sol` on testnet, link on-chain registration status to user profiles, and host a public gasless relayer.
+- [ ] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) on-chain registration status directly into user profiles, and host a public gasless relayer.
 - [ ] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
 
 ### Long-Term Vision
@@ -518,6 +536,7 @@ Beyond human-to-human Venmo-style transfers, QPay aims to serve as a programmabl
 - **QPay GitHub Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)
 - **QDay Testnet Explorer:** [explorer-test.qday.info](https://explorer-test.qday.info/)
 - **CreditToken (`CRDT`) Contract:** [0xa052d0744F093ff0175177C9370f806308d825c9](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)
+- **UserAccount Contract:** [0x07f9941C00Db33242023354559DD224CF677Db35](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
 - **Aevum Starter Kit:** [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit)
 - **QDay Official Website:** [qday.io](https://qday.io/)
 - **Aevum Challenge Discord:** [discord.gg/bYPhjmrSfK](https://discord.gg/bYPhjmrSfK)
@@ -545,3 +564,4 @@ This project and repository are actively maintained and regularly updated.
 
 Released under the **MIT License** — © 2026 QPay Contributors.  
 See the repository's `LICENSE` file for full terms.
+```
