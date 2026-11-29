@@ -1,0 +1,812 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --q-black: #070a10;
+  --q-navy: #0b1428;
+  --q-gold: #f3c94f;
+  --q-blue: #2867ff;
+  --q-white: #f6f7fb;
+  --q-muted: #8993a6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--q-black);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--q-white);
+}
+
+.qpay {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  padding: 0 8%;
+  background-color: var(--q-black);
+  background-image:
+    linear-gradient(rgba(65, 104, 172, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65, 104, 172, .075) 1px, transparent 1px);
+  background-size: 54px 54px;
+  background-position: center center;
+}
+
+.qpay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 35%,
+      rgba(5, 10, 22, .65) 100%
+    );
+}
+
+/* NAVIGATION */
+
+.qpay-header {
+  position: relative;
+  z-index: 2;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.qpay-logo {
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--q-gold);
+}
+
+.qpay-logo span {
+  color: white;
+}
+
+.logo-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--q-blue);
+  border-radius: 50%;
+  position: absolute;
+  right: -9px;
+  top: 5px;
+}
+
+.qpay-nav {
+  display: flex;
+  gap: 36px;
+}
+
+.qpay-nav a {
+  text-decoration: none;
+  color: #a6afc0;
+  font-size: 13px;
+  transition: color .2s;
+}
+
+.qpay-nav a:hover {
+  color: var(--q-gold);
+}
+
+.qpay-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.qpay button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.17);
+  color: white;
+  border-radius: 7px;
+  padding: 11px 21px;
+}
+
+.login-btn:hover {
+  border-color: var(--q-gold);
+}
+
+.signup-btn {
+  background: var(--q-gold);
+  border: none;
+  border-radius: 7px;
+  color: #111;
+  padding: 11px 18px;
+  font-weight: 700;
+}
+
+.signup-btn span {
+  margin-left: 10px;
+}
+
+/* HERO */
+
+.qpay-hero {
+  position: relative;
+  z-index: 1;
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding: 70px 0;
+}
+
+.hero-label {
+  color: var(--q-gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--q-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--q-gold);
+}
+
+.hero-content h1 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.07;
+  letter-spacing: -3.5px;
+  font-weight: 800;
+}
+
+.hero-content h1 span {
+  color: var(--q-gold);
+}
+
+.hero-content p {
+  max-width: 420px;
+  color: var(--q-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.primary-btn {
+  background: var(--q-gold);
+  color: #080b10;
+  border: none;
+  padding: 15px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.primary-btn span {
+  margin-left: 18px;
+}
+
+.primary-btn:hover,
+.signup-btn:hover {
+  background: #ffdf78;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,.04);
+  color: white;
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 15px 22px;
+  border-radius: 7px;
+}
+
+.secondary-btn:hover {
+  border-color: var(--q-blue);
+}
+
+.hero-trust {
+  margin-top: 35px;
+  color: #8c96a9;
+  font-size: 12px;
+}
+
+.trust-icon {
+  color: var(--q-gold);
+  margin-right: 8px;
+}
+
+/* DASHBOARD PREVIEW */
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: rgba(40,103,255,.18);
+  filter: blur(100px);
+  border-radius: 50%;
+}
+
+.dashboard-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  padding: 27px;
+  background: linear-gradient(145deg, #141e32, #0a101d);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 36px;
+}
+
+.dashboard-top b {
+  color: var(--q-gold);
+}
+
+.dashboard-menu {
+  color: var(--q-muted);
+}
+
+.balance-label {
+  font-size: 10px;
+  color: var(--q-muted);
+  letter-spacing: 1.5px;
+}
+
+.balance-amount {
+  font-size: 39px;
+  font-weight: 700;
+  margin: 9px 0;
+}
+
+.balance-amount span {
+  color: #7e899e;
+  font-size: 22px;
+}
+
+.balance-change {
+  color: #69dba3;
+  font-size: 11px;
+}
+
+.dashboard-divider {
+  height: 1px;
+  background: rgba(255,255,255,.09);
+  margin: 24px 0;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.quick-actions > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 18px;
+}
+
+.send {
+  background: rgba(243,201,79,.15);
+  color: var(--q-gold);
+}
+
+.receive {
+  background: rgba(40,103,255,.18);
+  color: #6c98ff;
+}
+
+.more {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+
+.quick-actions small {
+  color: #a0a9ba;
+  font-size: 11px;
+}
+
+.transactions-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.transactions-heading span {
+  color: var(--q-gold);
+  font-size: 10px;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.transaction-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(243,201,79,.15);
+  color: var(--q-gold);
+}
+
+.transaction-icon.blue {
+  background: rgba(40,103,255,.2);
+  color: #6c98ff;
+}
+
+.transaction-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transaction-info b {
+  font-size: 11px;
+}
+
+.transaction-info small {
+  color: var(--q-muted);
+  font-size: 10px;
+}
+
+.transaction strong {
+  font-size: 11px;
+}
+
+.transaction .positive {
+  color: #69dba3;
+}
+
+.floating-tag {
+  position: absolute;
+  bottom: 35px;
+  left: -35px;
+  padding: 13px 18px;
+  border-radius: 9px;
+  background: #17243a;
+  border: 1px solid rgba(255,255,255,.1);
+  font-size: 11px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.floating-tag span {
+  color: var(--q-gold);
+  margin-right: 8px;
+}
+
+/* BOTTOM FEATURES */
+
+.qpay-bottom {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255,255,255,.1);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding: 35px 0;
+  gap: 25px;
+}
+
+.bottom-number {
+  color: var(--q-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.qpay-bottom h3 {
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.qpay-bottom p {
+  font-size: 12px;
+  color: var(--q-muted);
+  margin-top: 7px;
+}
+
+.qpay-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 0;
+  color: #667187;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .qpay {
+    padding: 0 5%;
+  }
+
+  .qpay-nav {
+    display: none;
+  }
+
+  .qpay-hero {
+    grid-template-columns: 1fr;
+    padding: 65px 0;
+    gap: 65px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-label,
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+
+  .floating-tag {
+    left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .qpay {
+    padding: 0 20px;
+    background-size: 35px 35px;
+  }
+
+  .qpay-header {
+    height: 75px;
+  }
+
+  .qpay-logo {
+    font-size: 25px;
+  }
+
+  .qpay-actions {
+    gap: 7px;
+  }
+
+  .login-btn,
+  .signup-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .hero-content h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .balance-amount {
+    font-size: 34px;
+  }
+
+  .floating-tag {
+    bottom: -25px;
+    left: 5px;
+  }
+
+  .qpay-bottom {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .qpay-footer {
+    gap: 15px;
+    font-size: 10px;
+  }
+}
+
+
+
+/* WALLET MODAL OVERLAY */
+
+.wallet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2, 5, 12, 0.82);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: overlayIn .2s ease;
+}
+
+.wallet-modal {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  padding: 38px 32px 30px;
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, #131e32, #080e1b);
+  border: 1px solid rgba(243, 201, 79, .2);
+  box-shadow:
+    0 25px 100px rgba(0, 0, 0, .65),
+    0 0 40px rgba(40, 103, 255, .08);
+  text-align: center;
+  animation: modalIn .25s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  background: transparent;
+  border: none;
+  color: #8993a6;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: white;
+}
+
+.modal-logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #f3c94f;
+}
+
+.modal-logo span {
+  color: white;
+}
+
+.modal-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 27px auto 20px;
+  border-radius: 18px;
+  background: rgba(243, 201, 79, .1);
+  border: 1px solid rgba(243, 201, 79, .2);
+  color: #f3c94f;
+  font-size: 35px;
+}
+
+.modal-heading h2 {
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: -.7px;
+}
+
+.modal-heading p {
+  color: #8993a6;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px auto 27px;
+  max-width: 300px;
+}
+
+.metamask-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 15px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  color: white;
+  text-align: left;
+  gap: 13px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.metamask-btn:hover {
+  border-color: #f3c94f;
+  background: rgba(243, 201, 79, .07);
+  transform: translateY(-2px);
+}
+
+.metamask-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.metamask-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.08);
+  border-radius: 9px;
+  font-size: 26px;
+}
+
+.metamask-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+}
+
+.metamask-text strong {
+  font-size: 13px;
+}
+
+.metamask-text small {
+  font-size: 11px;
+  color: #8993a6;
+}
+
+.metamask-arrow {
+  color: #f3c94f;
+  font-size: 19px;
+}
+
+.wallet-error {
+  background: rgba(255, 70, 70, .09);
+  border: 1px solid rgba(255, 70, 70, .2);
+  color: #ff8585;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.modal-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 20px;
+  color: #68758c;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.modal-separator::before,
+.modal-separator::after {
+  content: "";
+  height: 1px;
+  background: rgba(255,255,255,.1);
+  flex: 1;
+}
+
+.modal-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #8993a6;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.modal-security span {
+  color: #f3c94f;
+}
+
+.modal-switch {
+  margin-top: 27px;
+  color: #8993a6;
+  font-size: 12px;
+}
+
+.modal-switch button {
+  background: none;
+  border: none;
+  color: #f3c94f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.install-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #6f9bff;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.install-link:hover {
+  color: #a7c0ff;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .wallet-modal {
+    padding: 34px 22px 25px;
+  }
+
+  .modal-heading h2 {
+    font-size: 21px;
+  }
+
+  .modal-heading p {
+    font-size: 12px;
+  }
+}
