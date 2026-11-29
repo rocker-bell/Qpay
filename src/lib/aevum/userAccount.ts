@@ -135,4 +135,15 @@ export async function getUserAccount(address: Address) {
     functionName: "getAccount",
     args: [address],
   });
+
+
 }
+
+export async function getUserBalance(address:Address) {
+    return publicClient.readContract({
+    address: USER_ACCOUNT_ADDRESS,
+    abi: userAccountAbi,
+    functionName: "getAccount",
+    args: [address]
+    })
+  }
