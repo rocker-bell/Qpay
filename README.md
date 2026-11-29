@@ -520,7 +520,7 @@ const logs = await getLogsChunked(publicClient, {
 
 - [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet, and link both contracts after testnet deployment.
 - [x] **Phase 2 — Mobile-First DApp & Gasless UX:** Implement in-browser encrypted wallet creation, MetaMask connection, EIP-3009 `tUSD8` transfers, QR code receiving, and chunked on-chain activity feeds.
-- [ ] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) and `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) account links directly into user profiles, and host a public gasless relayer.
+- [x] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) and `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) account links directly into user profiles, and host a public gasless relayer.
 - [ ] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
 
 ### Long-Term Vision
