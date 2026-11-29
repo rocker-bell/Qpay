@@ -1,4 +1,3 @@
-
 // import React, { useState } from "react";
 
 // export type ModalMode = "login" | "register";
@@ -9,12 +8,7 @@
 //     params?: unknown[];
 //   }) => Promise<unknown>;
 //   isMetaMask?: boolean;
-// }
-
-// interface WalletModalProps {
-//   mode: ModalMode;
-//   onClose: () => void;
-//   onConnected: (address: string) => void;
+//   providers?: EthereumProvider[];
 // }
 
 // declare global {
@@ -23,41 +17,76 @@
 //   }
 // }
 
+// interface WalletModalProps {
+//   mode: ModalMode;
+//   onClose: () => void;
+//   onConnected: (address: string) => void;
+//   onSwitchMode: (mode: ModalMode) => void;
+// }
+
 // const WalletModal: React.FC<WalletModalProps> = ({
 //   mode,
 //   onClose,
 //   onConnected,
+//   onSwitchMode,
 // }) => {
 //   const [connecting, setConnecting] = useState(false);
 //   const [error, setError] = useState("");
 
 //   const connectWallet = async () => {
+//     if (connecting) return;
+
 //     setError("");
 
-//     if (!window.ethereum) {
-//       setError("MetaMask not detected. Please install MetaMask first.");
+//     const injected = window.ethereum;
+
+//     if (!injected) {
+//       setError("No wallet detected. Please install MetaMask.");
+//       return;
+//     }
+
+//     const provider = injected.providers?.find(
+//       (item) => item.isMetaMask
+//     ) ?? (injected.isMetaMask ? injected : undefined);
+
+//     if (!provider) {
+//       setError(
+//         "MetaMask was not detected. Please unlock MetaMask and try again."
+//       );
 //       return;
 //     }
 
 //     try {
 //       setConnecting(true);
 
-//       const accounts = await window.ethereum.request({
+//       const result = await provider.request({
 //         method: "eth_requestAccounts",
-//       }) as string[];
+//       });
 
-//       if (accounts.length > 0) {
-//         onConnected(accounts[0]);
-//         onClose();
-//       } else {
-//         setError("No wallet account found.");
+//       const accounts = result as string[];
+
+//       if (!accounts || accounts.length === 0) {
+//         throw new Error("No wallet account was returned.");
 //       }
+
+//       onConnected(accounts[0]);
 //     } catch (err: unknown) {
-//       setError(
-//         err instanceof Error
-//           ? err.message
-//           : "Wallet connection failed."
-//       );
+//       const walletError = err as {
+//         code?: number;
+//         message?: string;
+//       };
+
+//       if (walletError.code === 4001) {
+//         setError("Connection rejected. Please approve the request.");
+//       } else if (walletError.code === -32002) {
+//         setError(
+//           "A wallet request is already pending. Open MetaMask and check it."
+//         );
+//       } else {
+//         setError(
+//           walletError.message || "Unable to connect wallet. Try again."
+//         );
+//       }
 //     } finally {
 //       setConnecting(false);
 //     }
@@ -66,7 +95,7 @@
 //   return (
 //     <div
 //       className="wallet-overlay"
-//       onClick={onClose}
+//       onClick={() => !connecting && onClose()}
 //     >
 //       <div
 //         className="wallet-modal"
@@ -75,8 +104,8 @@
 //         <button
 //           className="modal-close"
 //           onClick={onClose}
-//           aria-label="Close modal"
 //           disabled={connecting}
+//           aria-label="Close modal"
 //         >
 //           ×
 //         </button>
@@ -112,9 +141,7 @@
 
 //           <span className="metamask-text">
 //             <strong>
-//               {connecting
-//                 ? "Connecting..."
-//                 : "Connect MetaMask"}
+//               {connecting ? "Connecting..." : "Connect MetaMask"}
 //             </strong>
 //             <small>Ethereum wallet</small>
 //           </span>
@@ -143,7 +170,8 @@
 //             <>
 //               New to Qpay?{" "}
 //               <button
-//                 onClick={() => onClose()}
+//                 onClick={() => onSwitchMode("register")}
+//                 disabled={connecting}
 //               >
 //                 Create account
 //               </button>
@@ -151,7 +179,10 @@
 //           ) : (
 //             <>
 //               Already have an account?{" "}
-//               <button onClick={onClose}>
+//               <button
+//                 onClick={() => onSwitchMode("login")}
+//                 disabled={connecting}
+//               >
 //                 Log in
 //               </button>
 //             </>
@@ -175,7 +206,21 @@
 
 
 
+
 import React, { useState } from "react";
+import type { Address, EIP1193Provider } from "viem";
+
+import {
+  createWalletClient,
+  custom,
+} from "viem";
+
+import { aevumTestnet } from "../lib/aevum/index.ts";
+
+import {
+  isUserRegistered,
+  registerUser,
+} from "../lib/aevum/userAccount";
 
 export type ModalMode = "login" | "register";
 
@@ -184,6 +229,7 @@ interface EthereumProvider {
     method: string;
     params?: unknown[];
   }) => Promise<unknown>;
+
   isMetaMask?: boolean;
   providers?: EthereumProvider[];
 }
@@ -218,35 +264,85 @@ const WalletModal: React.FC<WalletModalProps> = ({
     const injected = window.ethereum;
 
     if (!injected) {
-      setError("No wallet detected. Please install MetaMask.");
+      setError("MetaMask not detected. Please install MetaMask.");
       return;
     }
 
-    const provider = injected.providers?.find(
-      (item) => item.isMetaMask
-    ) ?? (injected.isMetaMask ? injected : undefined);
+    const provider =
+      injected.providers?.find((item) => item.isMetaMask) ??
+      (injected.isMetaMask ? injected : undefined);
 
     if (!provider) {
-      setError(
-        "MetaMask was not detected. Please unlock MetaMask and try again."
-      );
+      setError("MetaMask not detected. Please unlock your wallet.");
       return;
     }
 
     try {
       setConnecting(true);
 
+      // 1. CONNECT WALLET
       const result = await provider.request({
         method: "eth_requestAccounts",
       });
 
       const accounts = result as string[];
 
-      if (!accounts || accounts.length === 0) {
-        throw new Error("No wallet account was returned.");
+      if (!accounts?.length) {
+        throw new Error("No wallet account found.");
       }
 
-      onConnected(accounts[0]);
+      const address = accounts[0] as Address;
+
+      // 2. CHECK NETWORK
+      const walletClient = createWalletClient({
+        account: address,
+        chain: aevumTestnet,
+        transport: custom(
+          provider as unknown as EIP1193Provider
+        ),
+      });
+
+      const chainId = await walletClient.getChainId();
+
+      if (chainId !== 44005) {
+        throw new Error(
+          "Please switch MetaMask to Aevum Testnet (Chain ID: 44005)."
+        );
+      }
+
+      // 3. CHECK REGISTRATION STATUS
+      const registered = await isUserRegistered(address);
+
+      if (mode === "login") {
+        // LOGIN FLOW
+        if (!registered) {
+          throw new Error(
+            "This wallet is not registered with Qpay. Please create an account first."
+          );
+        }
+
+        onConnected(address);
+        return;
+      }
+
+      // REGISTER FLOW
+      if (mode === "register") {
+        if (registered) {
+          throw new Error(
+            "This wallet already has a Qpay account. Please log in instead."
+          );
+        }
+
+        // 4. CALL SMART CONTRACT REGISTER()
+        await registerUser(
+          provider as unknown as EIP1193Provider,
+          address
+        );
+
+        // 5. SUCCESS
+        onConnected(address);
+      }
+
     } catch (err: unknown) {
       const walletError = err as {
         code?: number;
@@ -254,14 +350,14 @@ const WalletModal: React.FC<WalletModalProps> = ({
       };
 
       if (walletError.code === 4001) {
-        setError("Connection rejected. Please approve the request.");
+        setError("Wallet connection or transaction rejected.");
       } else if (walletError.code === -32002) {
         setError(
-          "A wallet request is already pending. Open MetaMask and check it."
+          "A wallet request is already pending. Check MetaMask."
         );
       } else {
         setError(
-          walletError.message || "Unable to connect wallet. Try again."
+          walletError.message || "Something went wrong. Please try again."
         );
       }
     } finally {
@@ -304,8 +400,8 @@ const WalletModal: React.FC<WalletModalProps> = ({
 
           <p>
             {mode === "login"
-              ? "Connect your Ethereum wallet to access your Qpay account."
-              : "Get started with Qpay by connecting your Ethereum wallet."}
+              ? "Connect your wallet to verify your Qpay account."
+              : "Connect your wallet and register on Qpay."}
           </p>
         </div>
 
@@ -318,12 +414,21 @@ const WalletModal: React.FC<WalletModalProps> = ({
 
           <span className="metamask-text">
             <strong>
-              {connecting ? "Connecting..." : "Connect MetaMask"}
+              {connecting
+                ? mode === "register"
+                  ? "Processing registration..."
+                  : "Checking account..."
+                : mode === "login"
+                  ? "Connect MetaMask"
+                  : "Register with MetaMask"}
             </strong>
-            <small>Ethereum wallet</small>
+
+            <small>Ethereum wallet · Aevum Testnet</small>
           </span>
 
-          <span className="metamask-arrow">↗</span>
+          <span className="metamask-arrow">
+            {connecting ? "..." : "↗"}
+          </span>
         </button>
 
         {error && (
@@ -333,7 +438,7 @@ const WalletModal: React.FC<WalletModalProps> = ({
         )}
 
         <div className="modal-separator">
-          <span>SECURE CONNECTION</span>
+          <span>SECURE BLOCKCHAIN CONNECTION</span>
         </div>
 
         <div className="modal-security">
@@ -347,7 +452,10 @@ const WalletModal: React.FC<WalletModalProps> = ({
             <>
               New to Qpay?{" "}
               <button
-                onClick={() => onSwitchMode("register")}
+                onClick={() => {
+                  setError("");
+                  onSwitchMode("register");
+                }}
                 disabled={connecting}
               >
                 Create account
@@ -357,7 +465,10 @@ const WalletModal: React.FC<WalletModalProps> = ({
             <>
               Already have an account?{" "}
               <button
-                onClick={() => onSwitchMode("login")}
+                onClick={() => {
+                  setError("");
+                  onSwitchMode("login");
+                }}
                 disabled={connecting}
               >
                 Log in
@@ -380,3 +491,4 @@ const WalletModal: React.FC<WalletModalProps> = ({
 };
 
 export default WalletModal;
+
