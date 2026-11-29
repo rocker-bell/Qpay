@@ -52,7 +52,7 @@ Developed on the **QDay Aevum Testnet**, QPay unifies a **mobile-first, Venmo-st
 1. **Zero-Friction Onboarding:** Users can generate an encrypted, Aevum-compatible wallet directly in the browser (no MetaMask install required) or connect an existing MetaMask wallet.
 2. **Venmo-Simple Transfers:** Enter a recipient address or scan a QR code, add an amount and optional human-readable note, and hit **Send**.
 3. **Gasless by Default:** Payments leverage **EIP-3009** (`receiveWithAuthorization`) so a relayer covers gas and senders never need native `tQDAY` tokens.
-4. **On-Chain Identity & Programmability:** Combines `UserAccount` registration and `CreditToken (CRDT)` ERC-20 infrastructure for peer-to-peer transfers, future spending policies, and agent workflows.
+4. **On-Chain Identity & Programmability:** Combines `UserAccount` registration and `CreditToken (CRDT)` ERC-20 infrastructure—linked together on QDay Aevum Testnet—for peer-to-peer transfers, future spending policies, and agent workflows.
 5. **100% Aevum Native:** Every settlement, `Paid` event log, and account state lives on QDay Aevum Testnet and links directly to the [Aevum Explorer](https://explorer-test.qday.info/).
 
 ---
@@ -104,14 +104,14 @@ flowchart TD
     A[User / Browser or MetaMask Wallet] --> B[QPay DApp Frontend - Vite + React + TS]
     B --> C{Wallet Layer}
     C -->|In-Browser Key| D[Encrypted localStorage + viem]
-    C -->|External Wallet| E[wagmi + MetaMask]
+    C -->|External Wallet| E[EIP-1193 Provider + MetaMask]
     D --> F[src/lib/aevum SDK Helpers]
     E --> F
     F --> G[QDay Aevum Testnet - Chain ID 44005]
     G --> H[CreditToken.sol - CRDT Token & Payments]
     G --> I[tUSD8 - EIP-3009 Stablecoin]
     G --> J[UserAccount.sol - On-Chain Registration]
-
+    J <--> H
     H --> I
 ```
 
@@ -134,7 +134,7 @@ flowchart TD
 │            └──────────────┬───────────────────────┘          │          │
 │                           │                        viem      │          │
 │            ┌──────────────┴───────────────────────┐          │          │
-│            │     wagmi + viem PublicClient        │          │          │
+│            │          viem PublicClient           │          │          │
 │            │     MetaMask (wallet connect)        │ generatePrivateKey  │
 │            └──────────────┬───────────────────────┘          │          │
 └───────────────────────────┼──────────────────────────────────┴──────────┘
@@ -190,7 +190,7 @@ flowchart TD
 
 ### 6.1 CreditToken (`CRDT`) — Gasless Stablecoin & Development ERC-20
 
-A standard OpenZeppelin ERC-20 token deployed on QDay Aevum Testnet to handle payment, allowance, and transfer workflows alongside `tUSD8`.
+A standard OpenZeppelin ERC-20 token deployed on QDay Aevum Testnet to handle payment, allowance, and transfer workflows alongside `tUSD8`. Both `UserAccount` and `CreditToken` are linked on QDay Aevum Testnet after testnet deployment so registered accounts and credit balances stay aligned.
 
 | Property | Value |
 | :--- | :--- |
@@ -220,23 +220,9 @@ function mint(address recipient, uint256 amount)
 }
 ```
 
-**Supported Standard ERC-20 Operations:** `transfer()`, `approve()`, `transferFrom()`, `balanceOf()`, `totalSupply()`, `decimals()`.
-
-**Deployment History (Chain ID `44005`):**
-
-| Deployment Module | Contract Address | Status |
-| :--- | :--- | :--- |
-| **CreditTokenShanghai** | `0xa052d0744F093ff0175177C9370f806308d825c9` | **Active Reference Deployment** |
-| CreditTokenDeployer | `0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` | Previous Dev Deployment |
-| CreditTokenModule | `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C` | Previous Dev Deployment |
-
-- **Deployment Artifacts:** Recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and `artifacts/build-info/`.
-- **Disclaimer:** `CreditToken (CRDT)` is a development token for testing and does not represent redeemable USD value. Stablecoin payments in QPay use **`tUSD8`**.
-</details>
-
 ### 6.2 UserAccount (`UserAccount.sol`) — On-Chain Identity & Access
 
-Provides an on-chain user registration and account management layer to associate wallet addresses with registered accounts and gate protected application functions.
+Provides an on-chain user registration and account management layer to associate wallet addresses with registered accounts and gate protected application functions. Following deployment on QDay Aevum Testnet, `UserAccount` and `CreditToken` are linked so account registration and credit balances operate together.
 
 - **Deployed Address (QDay Aevum Testnet — Chain ID `44005`):** [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
 
@@ -267,6 +253,20 @@ function register() external {
 > *Note: This snippet illustrates the intended permissionless registration pattern. Administrative functions use separate owner-only access controls.*
 </details>
 
+**Supported Standard ERC-20 Operations:** `transfer()`, `approve()`, `transferFrom()`, `balanceOf()`, `totalSupply()`, `decimals()`.
+
+**Deployment History (Chain ID `44005`):**
+
+| Deployment Module | Contract Address | Status |
+| :--- | :--- | :--- |
+| **CreditTokenShanghai** | `0xa052d0744F093ff0175177C9370f806308d825c9` | **Active Reference Deployment** |
+| CreditTokenDeployer | `0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` | Previous Dev Deployment |
+| CreditTokenModule | `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C` | Previous Dev Deployment |
+
+- **Deployment Artifacts:** Recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and `artifacts/build-info/`.
+- **Disclaimer:** `CreditToken (CRDT)` is a development token for testing and does not represent redeemable USD value. Stablecoin payments in QPay use **`tUSD8`**.
+</details>
+
 ---
 
 ## 7. Repository & Project Structure
@@ -274,14 +274,14 @@ function register() external {
 ```text
 Qpay/
 ├── index.html                        # App entry point
-├── package.json                      # Dependencies (viem, wagmi, MetaMask, react-router-dom)
+├── package.json                      # Dependencies (viem, MetaMask, react-router-dom)
 ├── vite.config.ts                    # Vite config with @ path alias and global shim
 ├── tsconfig.app.json                 # TypeScript config (ES2023, bundler mode, @ alias)
 ├── tailwind.config.cjs               # Tailwind CSS — QPay purple brand palette
 ├── postcss.config.cjs                # PostCSS config for Tailwind
 │
 ├── src/
-│   ├── main.tsx                      # React root — providers: wagmi, MetaMask, react-query, router
+│   ├── main.tsx                      # React root — providers: MetaMask, react-query, router
 │   ├── App.tsx                       # Route definitions (/, /send, /receive, /account)
 │   │
 │   ├── lib/
@@ -381,13 +381,13 @@ npm run deploy      # Build and push to gh-pages branch
 
 | Contract | Status | Address | Deployment & Owner Details |
 | :--- | :--- | :--- | :--- |
-| **`CreditToken` (`CRDT`)** | **Active Reference Deployment** (`CreditTokenShanghai`) | [`0xa052d0744F093ff0175177C9370f806308d825c9`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9) | Deployed via Hardhat Ignition (`CreditTokenShanghai.ts`) on QDay Aevum Testnet. Initial `1,000,000 CRDT` minted to the deployer; additional `mint()` calls restricted to `onlyOwner`. |
-| **`UserAccount` (`UserAccount.sol`)** | **Deployed on Testnet** | [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) | Deployed via Hardhat / Hardhat Ignition to QDay Aevum Testnet (`Chain ID: 44005`). Supports permissionless `register()` for users, with administrative controls isolated under the deployer `owner`. |
+| **`CreditToken` (`CRDT`)** | **Active Reference Deployment** (`CreditTokenShanghai`) | [`0xa052d0744F093ff0175177C9370f806308d825c9`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9) | Deployed via Hardhat Ignition (`CreditTokenShanghai.ts`) on QDay Aevum Testnet and linked with `UserAccount` after testnet deployment. Initial `1,000,000 CRDT` minted to the deployer; additional `mint()` calls restricted to `onlyOwner`. |
+| **`UserAccount` (`UserAccount.sol`)** | **Deployed on Testnet** | [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) | Deployed via Hardhat / Hardhat Ignition to QDay Aevum Testnet (`Chain ID: 44005`) and linked with `CreditToken` after testnet deployment. Supports permissionless `register()` for users, with administrative controls isolated under the deployer `owner`. |
 
 ### Deployment Notes
 
 - **Current Deployment (`CreditToken`):** `0xa052d0744F093ff0175177C9370f806308d825c9` is the active reference deployment (`CreditTokenShanghai`), superseding earlier development deployments (`0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` and `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C`). Deployment records are stored in `ignition/deployments/chain-44005/deployed_addresses.json`.
-- **Deployed `UserAccount`:** Deployed on QDay Aevum Testnet (`Chain ID: 44005`) at [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) via Hardhat / Hardhat Ignition, with administrative functions governed by the deploying `owner` wallet.
+- **Deployed `UserAccount`:** Deployed on QDay Aevum Testnet (`Chain ID: 44005`) at [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) via Hardhat / Hardhat Ignition, with administrative functions governed by the deploying `owner` wallet. Both `UserAccount` and `CreditToken` are linked after testnet deployment.
 
 **Compile & Deploy with Hardhat:**
 
@@ -429,7 +429,7 @@ import {
 
 ### `paymentTypedData(chainId, tokenAddress, message)`
 
-Builds the EIP-712 object to pass directly to `walletClient.signTypedData()` or wagmi's `signTypedData`:
+Builds the EIP-712 object to pass directly to `walletClient.signTypedData()`:
 
 ```ts
 const { validAfter, validBefore } = authorizationWindow(600); // 10-min window
@@ -511,16 +511,16 @@ const logs = await getLogsChunked(publicClient, {
 | **Open-Source Codebase** | Public GitHub repository ([rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)) |
 | **Aevum Integration** | Native QDay Aevum Testnet (`Chain ID: 44005`) |
 | **Stablecoin Payments** | Gasless `tUSD8` P2P transfers via EIP-3009 (`CreditToken.sol`) |
-| **Smart Contracts** | `UserAccount.sol` ([`0x07f9941C...`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)) and `CreditToken.sol` ([`0xa052d074...`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)) |
-| **Live Deployment** | `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) & `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) deployed via Hardhat on QDay Aevum Testnet |
+| **Smart Contracts** | `UserAccount.sol` ([`0x07f9941C...`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)) and `CreditToken.sol` ([`0xa052d074...`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)), linked after testnet deployment |
+| **Live Deployment** | `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) & `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) deployed via Hardhat on QDay Aevum Testnet and linked post-deployment |
 | **Simple Interface** | Mobile-first, Venmo-style DApp with in-browser wallet creation + MetaMask / chrome extension mode |
 | **Documentation** | Comprehensive architecture, SDK, and setup guide (this README) |
 
 ### Development Roadmap
 
-- [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet.
+- [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet, and link both contracts after testnet deployment.
 - [x] **Phase 2 — Mobile-First DApp & Gasless UX:** Implement in-browser encrypted wallet creation, MetaMask connection, EIP-3009 `tUSD8` transfers, QR code receiving, and chunked on-chain activity feeds.
-- [ ] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) on-chain registration status directly into user profiles, and host a public gasless relayer.
+- [ ] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) and `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) account links directly into user profiles, and host a public gasless relayer.
 - [ ] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
 
 ### Long-Term Vision
@@ -564,4 +564,3 @@ This project and repository are actively maintained and regularly updated.
 
 Released under the **MIT License** — © 2026 QPay Contributors.  
 See the repository's `LICENSE` file for full terms.
-```
