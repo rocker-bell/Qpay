@@ -1,0 +1,104 @@
+
+.qpay-header {
+  position: relative;
+  z-index: 2;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.qpay-logo {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--q-gold);
+  cursor: pointer;
+}
+
+.qpay-logo span {
+  color: white;
+}
+
+.logo-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--q-blue);
+  border-radius: 50%;
+  position: absolute;
+  right: -9px;
+  top: 5px;
+}
+
+.qpay-nav {
+  display: flex;
+  gap: 36px;
+}
+
+.qpay-nav-link {
+  background: none;
+  border: none;
+  color: #a6afc0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.qpay-nav-link:hover,
+.qpay-nav-link.active {
+  color: var(--q-gold);
+}
+
+.qpay-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.qpay-header .login-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.17);
+  color: white;
+  border-radius: 7px;
+  padding: 11px 21px;
+}
+
+.qpay-header .signup-btn {
+  background: var(--q-gold);
+  border: none;
+  border-radius: 7px;
+  color: #111;
+  padding: 11px 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 850px) {
+  .qpay-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .qpay-header {
+    height: 75px;
+  }
+
+  .qpay-logo {
+    font-size: 25px;
+  }
+
+  .qpay-actions {
+    gap: 7px;
+  }
+
+  .qpay-header .login-btn,
+  .qpay-header .signup-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}

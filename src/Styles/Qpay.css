@@ -810,3 +810,258 @@ body {
     font-size: 12px;
   }
 }
+
+
+/* QPay section /pages routing */
+
+
+/* NAVIGATION PAGE SWITCHING */
+
+.qpay-nav button {
+  background: transparent;
+  border: none;
+  color: #a6afc0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .25s;
+  padding: 10px 0;
+}
+
+.qpay-nav button:hover,
+.qpay-nav button.active {
+  color: var(--q-gold);
+}
+
+/* SHARED INNER PAGE */
+
+.qpay-inner-page {
+  position: relative;
+  z-index: 1;
+  min-height: 600px;
+  padding: 75px 0;
+  animation: qpayPageEnter .35s ease;
+}
+
+.qpay-page-label {
+  color: var(--q-gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.qpay-inner-page > h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.12;
+  letter-spacing: -2.8px;
+  font-weight: 800;
+}
+
+.qpay-inner-page > h1 span {
+  color: var(--q-gold);
+}
+
+.qpay-page-description {
+  max-width: 570px;
+  color: var(--q-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 22px;
+  margin-bottom: 40px;
+}
+
+/* FEATURES PAGE */
+
+.qpay-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.qpay-feature-card {
+  padding: 25px;
+  min-height: 180px;
+  background: linear-gradient(145deg, #141e32, #0a101d);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  transition: .25s ease;
+}
+
+.qpay-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(243,201,79,.5);
+}
+
+.qpay-feature-card > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(243,201,79,.12);
+  color: var(--q-gold);
+  border-radius: 10px;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.qpay-feature-card h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.qpay-feature-card p {
+  color: var(--q-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.qpay-page-cta {
+  margin-top: 30px;
+  background: var(--q-gold);
+  color: #080b10;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 22px;
+  font-weight: 700;
+}
+
+/* ABOUT PAGE */
+
+.qpay-about-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.qpay-about-panel > div {
+  padding: 28px;
+  background: #101a2c;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+}
+
+.qpay-about-panel > div > span {
+  color: var(--q-gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.qpay-about-panel h3 {
+  font-size: 17px;
+  margin: 22px 0 12px;
+}
+
+.qpay-about-panel p {
+  color: var(--q-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.qpay-about-tag {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 17px;
+  border: 1px solid rgba(243,201,79,.2);
+  border-radius: 7px;
+  color: var(--q-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* SECURITY PAGE */
+
+.qpay-security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.qpay-security-card {
+  padding: 25px;
+  background: linear-gradient(145deg, #141e32, #0a101d);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+}
+
+.qpay-security-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: rgba(40,103,255,.15);
+  color: #78a0ff;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.qpay-security-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.qpay-security-card p {
+  color: var(--q-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.qpay-security-note {
+  margin-top: 25px;
+  max-width: 650px;
+  color: #8993a6;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* PAGE TRANSITION */
+
+@keyframes qpayPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .qpay-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .qpay-about-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .qpay-inner-page {
+    padding: 55px 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .qpay-feature-grid,
+  .qpay-security-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qpay-inner-page > h1 {
+    font-size: 39px;
+    letter-spacing: -1.8px;
+  }
+
+  .qpay-page-description {
+    font-size: 13px;
+  }
+
+  .qpay-feature-card {
+    min-height: auto;
+  }
+}

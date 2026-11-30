@@ -13,6 +13,8 @@ dist-ssr
 *.local
 *.env
 public
+Draft
+
 
 # Editor directories and files
 .vscode/*
