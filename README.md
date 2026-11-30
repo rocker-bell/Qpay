@@ -224,6 +224,7 @@ QPay is designed with the possibility of becoming more than a basic peer-to-peer
 
 * **Gasless Payments:** Expand sponsored transactions using EIP-3009 and relayer infrastructure.
 * **Programmable Payments:** Introduce recurring payments and configurable spending rules.
+* **Wallet-Extension integration:** Develop and publish a QPay browser extension for Google Chrome, enabling users to connect and manage their wallets directly through the extension.
 * **Smart Account Integration:** Explore more flexible account abstraction and wallet experiences.
 * **Agent Payments:** Enable autonomous agents to execute payments under clearly defined permissions.
 * **Enhanced Identity:** Develop more accessible on-chain user identity and account management.
