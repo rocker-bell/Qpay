@@ -190,21 +190,7 @@ export function useTokenTransfer({
     }
   };
 
-//   return {
-//     recipientAddress,
-//     setRecipientAddress,
-//     transferAmount,
-//     setTransferAmount,
-//     recipientStatus,
-//     setRecipientStatus,
-//     transferProcessing,
-//     transferStatusMessage,
-//     transferError,
-//     transferSuccessMessage,
-//     transferHash,
-//     resetTransfer,
-//     executeTransfer,
-//   };
+
 return {
   recipientAddress,
   setRecipientAddress,

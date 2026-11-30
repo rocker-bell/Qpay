@@ -292,62 +292,6 @@ export async function withdrawFromUserAccount(
   return hash;
 }
 
-// async function waitForSuccess(hash: `0x${string}`) {
-//   const receipt = await publicClient.waitForTransactionReceipt({
-//     hash,
-//   });
-
-//   if (receipt.status !== "success") {
-//     throw new Error("Transaction failed on-chain.");
-//   }
-
-//   return receipt;
-// }
-
-// export async function transferToUserAccount(
-//   provider: EIP1193Provider,
-//   address: Address,
-//   recipient: Address,
-//   amount: string
-// ) {
-//   const walletClient = await verifyNetwork(provider, address);
-
-//   if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
-//     throw new Error("Enter a valid transfer amount.");
-//   }
-
-//   if (recipient.toLowerCase() === address.toLowerCase()) {
-//     throw new Error("You cannot transfer to yourself.");
-//   }
-
-//   const recipientRegistered = await isUserRegistered(recipient);
-
-//   if (!recipientRegistered) {
-//     throw new Error("Recipient is not registered with Qpay.");
-//   }
-
-//   const value = parseEther(amount);
-
-//   const balance = await getUserBalance(address);
-
-//   if (value > balance) {
-//     throw new Error("Insufficient UserAccount TQDAY balance.");
-//   }
-
-//   const hash = await walletClient.writeContract({
-//     address: USER_ACCOUNT_ADDRESS,
-//     abi: userAccountAbi,
-//     functionName: "transfer",
-//     args: [recipient, value],
-//     account: address,
-//   });
-
-//   await waitForSuccess(hash);
-
-//   return hash;
-// }
-
-
 export async function transferToUserAccount(
   provider: EIP1193Provider,
   address: Address,

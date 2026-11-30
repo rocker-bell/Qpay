@@ -11,8 +11,8 @@ const App = () => {
 
               <Route path="/"  element={<Qpay/>}  />
               <Route path="/features"  element={<Features/>}  />
-              <Route path="/About"  element={<About/>}  />
-              <Route path="/Security"  element={<Security/>}  />
+              <Route path="/about"  element={<About/>}  />
+              <Route path="/security"  element={<Security/>}  />
 
         </Routes>
     

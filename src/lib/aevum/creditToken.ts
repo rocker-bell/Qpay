@@ -232,22 +232,7 @@ export async function getTokenOwner(): Promise<Address> {
   });
 }
 
-// ==========================================
-// USER BALANCE
-// ==========================================
 
-// export async function getUserBalance(
-//   userAddress: Address
-// ): Promise<bigint> {
-//   const tokenAddress = await getCreditTokenAddress();
-
-//   return publicClient.readContract({
-//     address: tokenAddress,
-//     abi: creditTokenAbi,
-//     functionName: "balanceOf",
-//     args: [userAddress],
-//   });
-// }
 
 export async function getCreditTokenBalance(
   userAddress: Address
