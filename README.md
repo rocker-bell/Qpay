@@ -1,527 +1,260 @@
-# QPay — Programmable & Gasless Stablecoin Payments on QDay Aevum
+# QPay — Simple, Programmable Payments on QDay
 
 <p align="center">
-  <strong>A Venmo-style stablecoin payment app, user identity layer, and programmable payment infrastructure for the QDay Aevum ecosystem.</strong>
+  <strong>A Venmo-style payment application built on the QDay Aevum Testnet.</strong><br />
+  Send, receive, and manage digital payments through a simple interface, powered by blockchain technology.
 </p>
 
 <p align="center">
-  <a href="https://explorer-test.qday.info/"><img src="https://img.shields.io/badge/Network-QDay%20Aevum%20Testnet-6e56cf" alt="Network"></a>
-  <a href="https://explorer-test.qday.info/"><img src="https://img.shields.io/badge/Chain%20ID-44005-blue" alt="Chain ID"></a>
-  <a href="https://github.com/rocker-bell/Qpay"><img src="https://img.shields.io/badge/Challenge-Aevum%20Builder%20Challenge%20%231-orange" alt="Aevum Builder Challenge"></a>
-  <a href="#14-license"><img src="https://img.shields.io/badge/License-MIT-green" alt="License"></a>
+  <img src="https://img.shields.io/badge/Network-QDay%20Aevum%20Testnet-6e56cf" alt="Network: QDay Aevum Testnet" />
+  <img src="https://img.shields.io/badge/Chain%20ID-44005-blue" alt="Chain ID: 44005" />
+  <img src="https://img.shields.io/badge/Challenge-Aevum%20Builder%20Challenge%20%231-orange" alt="Challenge: Aevum Builder Challenge #1" />
 </p>
 
-> **Built for:** [Aevum Builder Challenge #1](https://qday.io/) — Hackathon by QDay.io  
-> **Based on:** [Aevum Starter Kit](https://github.com/qday-io/aevum-starter-kit) (MIT, © 2026 PQA Labs)  
-> **Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)  
-> **Status:** Smart contract deployment & mobile-first DApp integration on QDay Aevum Testnet
+---
+
+## 1. Introduction
+
+**QPay** is a simple, Venmo-style payment application built on the **QDay Aevum Testnet**.
+
+It aims to make blockchain payments more accessible by providing a familiar payment experience without requiring users to interact directly with smart contracts. Users can create an in-app wallet or connect an existing wallet, manage their account, and send or receive digital assets through an intuitive interface.
+
+QPay is developed as part of **Aevum Builder Challenge #1**, which encourages developers to build practical stablecoin payment applications using QDay infrastructure and the `tUSD8` testnet stablecoin. Our goal is to bring the simplicity of everyday payment applications to the decentralized ecosystem while exploring the foundations of programmable payments.
 
 ---
 
-## Table of Contents
+## 2. Core Features
 
-- [1. Introduction & Objectives](#1-introduction--objectives)
-- [2. Problem Statement & Core Principles](#2-problem-statement--core-principles)
-- [3. Network Configuration](#3-network-configuration)
-- [4. Features](#4-features)
-- [5. System Architecture & Flows](#5-system-architecture--flows)
-- [6. Smart Contracts](#6-smart-contracts)
-  - [6.1 CreditToken (`CRDT`) — Gasless Stablecoin & Development ERC-20](#61-credittoken-crdt--gasless-stablecoin--development-erc-20)
-  - [6.2 UserAccount (`UserAccount.sol`) — On-Chain Identity & Access](#62-useraccount-useraccountsol--on-chain-identity--access)
-- [7. Repository & Project Structure](#7-repository--project-structure)
-- [8. Getting Started & Installation](#8-getting-started--installation)
-  - [8.1 Frontend Setup (Vite + React)](#81-frontend-setup-vite--react)
-  - [8.2 Smart Contract Setup (Hardhat)](#82-smart-contract-setup-hardhat)
-- [9. Aevum Helper SDK (`src/lib/aevum/`)](#9-aevum-helper-sdk-srclibaevum)
-- [10. Aevum-Specific Engineering Notes](#10-aevum-specific-engineering-notes)
-- [11. Tech Stack](#11-tech-stack)
-- [12. Security & Access Control](#12-security--access-control)
-- [13. Challenge Alignment, Roadmap & Future Vision](#13-challenge-alignment-roadmap--future-vision)
-- [14. Links, Credits & License](#14-links-credits--license)
+* **Wallet Creation:** Generate a new wallet directly within the application.
+* **Wallet Connection:** Connect an existing wallet through MetaMask.
+* **Account Registration:** Register an account on-chain through the QPay `UserAccount` smart contract.
+* **Deposit & Withdrawal:** Move supported testnet assets between the connected wallet and the QPay account.
+* **Peer-to-Peer Transfers:** Send supported assets to other registered users.
+* **Balance Management:** View account balances and available funds.
+* **Transaction History:** Review deposits, withdrawals, and transfers with blockchain timestamps.
+* **Transaction Verification:** Access transaction hashes and verify activity through the QDay Explorer.
+* **Responsive Interface:** A clean interface designed for desktop and mobile use.
 
 ---
 
-## 1. Introduction & Objectives
+## 3. How QPay Works
 
-Most Web3 payment tools are built for developers—requiring browser extensions, native gas tokens, and raw contract calls before a user can send a single transaction. **QPay** is built for everyone else.
+QPay combines a familiar payment interface with smart contracts deployed on the QDay Aevum Testnet.
 
-Developed on the **QDay Aevum Testnet**, QPay unifies a **mobile-first, Venmo-style payment application** with an **on-chain account and programmable token layer**. Users can send and receive **`tUSD8`** stablecoins to any address—with or without a pre-existing crypto wallet—while laying the groundwork for autonomous and recurring payment workflows.
+### Account Creation
+1. A user creates an in-app wallet or connects MetaMask.
+2. The wallet connects to the Aevum Testnet.
+3. The user registers through the QPay `UserAccount` contract.
+4. The application retrieves the user's account information and balance.
 
-### Core Objectives
+### Payments
+1. The user selects a payment operation.
+2. The application validates the amount and account.
+3. The user approves the transaction through their wallet.
+4. The smart contract processes the operation.
+5. The application displays the transaction result and explorer link.
 
-1. **Zero-Friction Onboarding:** Users can generate an encrypted, Aevum-compatible wallet directly in the browser (no MetaMask install required) or connect an existing MetaMask wallet.
-2. **Venmo-Simple Transfers:** Enter a recipient address or scan a QR code, add an amount and optional human-readable note, and hit **Send**.
-3. **Gasless by Default:** Payments leverage **EIP-3009** (`receiveWithAuthorization`) so a relayer covers gas and senders never need native `tQDAY` tokens.
-4. **On-Chain Identity & Programmability:** Combines `UserAccount` registration and `CreditToken (CRDT)` ERC-20 infrastructure—linked together on QDay Aevum Testnet—for peer-to-peer transfers, future spending policies, and agent workflows.
-5. **100% Aevum Native:** Every settlement, `Paid` event log, and account state lives on QDay Aevum Testnet and links directly to the [Aevum Explorer](https://explorer-test.qday.info/).
+### Transaction History
+QPay retrieves blockchain events emitted by its smart contracts to build an activity history. Transactions are presented with:
+* Operation type (`deposit`, `withdrawal`, `sent`, or `received`)
+* Transaction amount
+* Counterparty address
+* Block timestamp
+* Transaction hash and explorer link
 
 ---
 
-## 2. Problem Statement & Core Principles
+## 4. Architecture
 
-Traditional blockchain payment applications force users to interact directly with smart contracts without a user-friendly onboarding or identity layer, creating high friction for new users and complicating permission and history management.
+QPay is organized into three main layers:
 
-QPay solves this around three foundational principles:
+| Layer | Responsibility |
+| :--- | :--- |
+| **Frontend** | User interface, wallet management, balances, and transaction activity |
+| **Blockchain Integration** | Wallet interaction, contract calls, event retrieval, and transaction handling |
+| **Smart Contracts** | Account registration, account management, and token operations |
 
-- **Simple Onboarding:** Users can create an in-browser encrypted wallet in seconds and optionally register their wallet on-chain via `UserAccount` to unlock protected features.
-- **Transparent Transactions:** Account activities and P2P transfers emit indexed on-chain events (`Paid`) that populate a live activity feed verifiable on the QDay Explorer.
-- **Programmable Payments:** Combining EIP-3009 gasless authorizations with modular ERC-20 and account contracts enables recurring payments, spending limits, and autonomous agent workflows.
+### Architecture Overview
+
+```mermaid
+flowchart TD
+    A[User] --> B[QPay React Application]
+    B --> C[Wallet Layer]
+    C --> D[MetaMask]
+    C --> E[In-App Wallet]
+    D --> F[viem Blockchain Integration]
+    E --> F
+    F --> G[QDay Aevum Testnet]
+    G --> H[UserAccount Contract]
+    G --> I[CreditToken Contract]
+    G --> J[tUSD8 Stablecoin]
+    H --> K[Account Management]
+    I --> L[Token Operations]
+    J --> M[Stablecoin Payments]
+```
 
 ---
 
-## 3. Network Configuration
+## 5. Smart Contracts
+
+QPay uses smart contracts deployed on the QDay Aevum Testnet.
+
+### `UserAccount.sol`
+The `UserAccount` contract provides the account management layer of QPay. Its responsibilities include:
+* Registering user addresses
+* Maintaining registration status
+* Managing account balances
+* Recording transaction-related information
+* Restricting protected operations according to account permissions
+
+* **Testnet deployment:** [View `UserAccount` on QDay Explorer](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
+
+### `CreditToken.sol`
+`CreditToken` is an ERC-20 development token used within the QPay ecosystem. It provides token functionality and supports the project's account and payment infrastructure.
+
+* **Token:** CreditToken (`CRDT`)
+* **Testnet deployment:** [View `CreditToken` on QDay Explorer](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)
+
+### `tUSD8`
+`tUSD8` is the stablecoin used for the Aevum Builder Challenge. It is deployed on the QDay Aevum Testnet and supports EIP-3009 authorization-based transfers. QPay explores this functionality as a foundation for sponsored and programmable payments.
+
+* **Contract Address:** [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483)
+
+---
+
+## 6. Network Configuration
 
 | Property | Value |
 | :--- | :--- |
 | **Network** | QDay Aevum Testnet |
 | **Chain ID** | `44005` |
-| **Public RPC** | `https://rpc-test.qday.info` (or `QDAY_RPC_TESTNET` in Hardhat) |
-| **Explorer** | [explorer-test.qday.info](https://explorer-test.qday.info/) |
-| **Native Gas Token** | `tQDAY` (18 decimals) |
-| **Challenge Stablecoin** | `tUSD8` — `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals, EIP-3009) |
-| **EVM Target** | Shanghai (no Cancun opcodes) |
+| **RPC URL** | `https://rpc-test.qday.info` |
+| **Explorer** | [QDay Explorer](https://explorer-test.qday.info/) |
+| **Native Gas Token** | `tQDAY` |
+| **Challenge Stablecoin** | `tUSD8` (`0x456569838f1d43009A91ebA4263147Afd7233483`) |
+| **EVM Compatibility** | EVM (Shanghai target) |
 
 ---
 
-## 4. Features
+## 7. Technology Stack
 
-- **In-Browser Wallet Generation:** Create a fresh Aevum-compatible wallet from scratch, encrypted with a user password in `localStorage`.
-- **Existing Wallet Connection:** Connect MetaMask directly to interact with QPay.
-- **Gasless `tUSD8` Payments:** Send stablecoins with optional notes via EIP-3009 signed authorizations, with automatic fallback to direct submission if the user holds `tQDAY`.
-- **QR Code Receiving:** Display your wallet address as a scannable QR code alongside one-tap copy.
-- **On-Chain User Registration:** Associate wallet addresses with on-chain registration status and account metadata via `UserAccount`.
-- **Real-Time Activity Feed:** Live history of incoming and outgoing transfers pulled from on-chain `Paid` events, with direct links to the Aevum Explorer.
-- **Mobile-First Interface:** Responsive layout designed specifically for mobile screens.
-
----
-
-## 5. System Architecture & Flows
-
-### High-Level Architecture
-
-```mermaid
-flowchart TD
-    A[User / Browser or MetaMask Wallet] --> B[QPay DApp Frontend - Vite + React + TS]
-    B --> C{Wallet Layer}
-    C -->|In-Browser Key| D[Encrypted localStorage + viem]
-    C -->|External Wallet| E[EIP-1193 Provider + MetaMask]
-    D --> F[src/lib/aevum SDK Helpers]
-    E --> F
-    F --> G[QDay Aevum Testnet - Chain ID 44005]
-    G --> H[CreditToken.sol - CRDT Token & Payments]
-    G --> I[tUSD8 - EIP-3009 Stablecoin]
-    G --> J[UserAccount.sol - On-Chain Registration]
-    J <--> H
-    H --> I
-```
-
-### Frontend & Contract Interaction Stack
-
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                             QPay Frontend                               │
-│                      Vite + React + TypeScript                          │
-│                                                                         │
-│   ┌────────────┐   ┌────────────┐   ┌────────────┐   ┌──────────────┐   │
-│   │   Home /   │   │    Send    │   │  Receive   │   │   Account /  │   │
-│   │    Feed    │   │   tUSD8    │   │    (QR)    │   │    Wallet    │   │
-│   └────────────┘   └──────┬─────┘   └────────────┘   └───────┬──────┘   │
-│                           │                                  │          │
-│            ┌──────────────┴───────────────────────┐          │          │
-│            │            src/lib/aevum/            │          │          │
-│            │   chain.ts · contracts.ts            │          │          │
-│            │   eip3009.ts · logs.ts               │          │          │
-│            └──────────────┬───────────────────────┘          │          │
-│                           │                        viem      │          │
-│            ┌──────────────┴───────────────────────┐          │          │
-│            │          viem PublicClient           │          │          │
-│            │     MetaMask (wallet connect)        │ generatePrivateKey  │
-│            └──────────────┬───────────────────────┘          │          │
-└───────────────────────────┼──────────────────────────────────┴──────────┘
-                            │
-                 ┌──────────▼───────────────┐
-                 │    QDay Aevum Testnet    │
-                 │    Chain ID: 44005       │
-                 │                          │
-                 │  ┌────────────────────┐  │
-                 │  │  CreditToken.sol   │  │
-                 │  │ (Payment & Token)  │  │
-                 │  └─────────┬──────────┘  │
-                 │            │             │
-                 │  ┌─────────▼──────────┐  │
-                 │  │   tUSD8 (ERC-20)   │  │
-                 │  │   EIP-3009 Token   │  │
-                 │  └────────────────────┘  │
-                 │                          │
-                 │  ┌────────────────────┐  │
-                 │  │  UserAccount.sol   │  │
-                 │  │  (User Identity)   │  │
-                 │  └────────────────────┘  │
-                 └──────────────────────────┘
-```
-
-### Gasless Payment Flow (EIP-3009)
-
-```text
-1. User enters recipient address + tUSD8 amount + optional note
-2. Signs EIP-3009 ReceiveWithAuthorization (via MetaMask or in-app key)
-3. POST payload to /api/relay (or submits directly if user holds tQDAY)
-   ├── Relayer calls CreditToken.payWithAuthorization(transferId, from, amount, …, sig)
-   ├── CreditToken calls tUSD8.receiveWithAuthorization(from, CreditToken, amount, …, sig)
-   ├── CreditToken transfers tUSD8 to recipient
-   └── Emits Paid(transferId, from, to, amount, note)
-4. UI displays transaction hash + Aevum Explorer link
-```
-
-### In-Browser Wallet Generation Flow
-
-```text
-1. User clicks "Create Account"
-2. viem generatePrivateKey() generates a cryptographically random key
-3. privateKeyToAccount(key) derives the public Aevum address
-4. Key is encrypted with user password and saved to localStorage
-5. User funds wallet via QDay Discord faucet or QR code
-6. User signs future EIP-3009 payments directly in-browser (no MetaMask needed)
-```
-
----
-
-## 6. Smart Contracts
-
-### 6.1 CreditToken (`CRDT`) — Gasless Stablecoin & Development ERC-20
-
-A standard OpenZeppelin ERC-20 token deployed on QDay Aevum Testnet to handle payment, allowance, and transfer workflows alongside `tUSD8`. Both `UserAccount` and `CreditToken` are linked on QDay Aevum Testnet after testnet deployment so registered accounts and credit balances stay aligned.
-
-| Property | Value |
+| Category | Technology |
 | :--- | :--- |
-| **Name / Symbol** | `CreditToken` (`CRDT`) |
-| **Standard / Decimals** | ERC-20 / `18` |
-| **Initial Supply** | `1,000,000 CRDT` (assigned to deployer) |
-| **Additional Minting** | Owner-restricted (`onlyOwner`) |
-| **Implementation** | OpenZeppelin `ERC20` & `Ownable` |
-| **Compiler / EVM** | Solidity `0.8.39` / Shanghai EVM (Optimizer enabled, `200` runs) |
-| **License** | MIT |
-| **Active Deployment** | [`0xa052d0744F093ff0175177C9370f806308d825c9`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9) |
-
-<details>
-<summary><strong>View CreditToken Minting Function & Deployment History</strong></summary>
-
-**Owner Minting Function:**
-
-```solidity
-function mint(address recipient, uint256 amount)
-    external
-    onlyOwner
-{
-    require(recipient != address(0), "Invalid recipient");
-    require(amount > 0, "Invalid amount");
-
-    _mint(recipient, amount);
-}
-```
-
-### 6.2 UserAccount (`UserAccount.sol`) — On-Chain Identity & Access
-
-Provides an on-chain user registration and account management layer to associate wallet addresses with registered accounts and gate protected application functions. Following deployment on QDay Aevum Testnet, `UserAccount` and `CreditToken` are linked so account registration and credit balances operate together.
-
-- **Deployed Address (QDay Aevum Testnet — Chain ID `44005`):** [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
-
-| Functionality | Description |
-| :--- | :--- |
-| `register()` | Permissionless registration of the caller's wallet address |
-| `userAddress` | Stores and retrieves the registered wallet address |
-| `registered` | Boolean mapping indicating whether a wallet is registered (`false` by default) |
-| `balance` / `transactions` | Exposes relevant token balances and account transaction records |
-| `accessControl` | Restricts protected payment/app functions to registered users |
-| `ownerPrivileges` | Separates administrative operations under contract ownership |
-
-<details>
-<summary><strong>View Illustrative Registration Logic</strong></summary>
-
-```solidity
-mapping(address => bool) public registered;
-mapping(address => address) public userAddress;
-
-function register() external {
-    require(!registered[msg.sender], "Already registered");
-
-    registered[msg.sender] = true;
-    userAddress[msg.sender] = msg.sender;
-}
-```
-
-> *Note: This snippet illustrates the intended permissionless registration pattern. Administrative functions use separate owner-only access controls.*
-</details>
-
-**Supported Standard ERC-20 Operations:** `transfer()`, `approve()`, `transferFrom()`, `balanceOf()`, `totalSupply()`, `decimals()`.
-
-**Deployment History (Chain ID `44005`):**
-
-| Deployment Module | Contract Address | Status |
-| :--- | :--- | :--- |
-| **CreditTokenShanghai** | `0xa052d0744F093ff0175177C9370f806308d825c9` | **Active Reference Deployment** |
-| CreditTokenDeployer | `0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` | Previous Dev Deployment |
-| CreditTokenModule | `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C` | Previous Dev Deployment |
-
-- **Deployment Artifacts:** Recorded in `ignition/deployments/chain-44005/deployed_addresses.json` and `artifacts/build-info/`.
-- **Disclaimer:** `CreditToken (CRDT)` is a development token for testing and does not represent redeemable USD value. Stablecoin payments in QPay use **`tUSD8`**.
-</details>
+| **Frontend** | React, TypeScript |
+| **Build Tool** | Vite |
+| **Styling** | CSS |
+| **Blockchain Interaction** | `viem` |
+| **Wallet Integration** | MetaMask, In-App Wallet |
+| **Smart Contracts** | Solidity |
+| **Contract Framework** | Hardhat |
+| **Contract Libraries** | OpenZeppelin |
+| **Blockchain** | QDay Aevum Testnet |
 
 ---
 
-## 7. Repository & Project Structure
-
-```text
-Qpay/
-├── index.html                        # App entry point
-├── package.json                      # Dependencies (viem, MetaMask, react-router-dom)
-├── vite.config.ts                    # Vite config with @ path alias and global shim
-├── tsconfig.app.json                 # TypeScript config (ES2023, bundler mode, @ alias)
-├── tailwind.config.cjs               # Tailwind CSS — QPay purple brand palette
-├── postcss.config.cjs                # PostCSS config for Tailwind
-│
-├── src/
-│   ├── main.tsx                      # React root — providers: MetaMask, react-query, router
-│   ├── App.tsx                       # Route definitions (/, /send, /receive, /account)
-│   │
-│   ├── lib/
-│   │   ├── aevum/                    # Vendored Aevum chain helpers (from starter kit, MIT)
-│   │   │   ├── index.ts              # Re-exports everything
-│   │   │   ├── chain.ts              # aevumTestnet chain def, txUrl(), addressUrl()
-│   │   │   ├── contracts.ts          # TUSD8_ADDRESS, erc20Abi, eip3009Abi, creditTokenAbi
-│   │   │   ├── eip3009.ts            # paymentTypedData(), authorizationWindow()
-│   │   │   ├── logs.ts               # getLogsChunked() — 1,000-block-safe log reader
-│   │   │   └── anvil.ts              # isAnvilAccount() — safety guard
-│   │   ├── wallet.ts                 # generateWallet(), saveWallet(), loadWallet()
-│   │   ├── payments.ts               # sendPayment(), buildGaslessPayload()
-│   │   └── storage.ts                # Encrypted localStorage helpers
-│   │
-│   ├── components/
-│   │   ├── Layout.tsx                # Nav bar, bottom tab bar, network badge
-│   │   ├── WalletCard.tsx            # Balance display card
-│   │   ├── SendModal.tsx             # Amount + address entry sheet
-│   │   ├── ActivityItem.tsx          # Single tx row in feed
-│   │   ├── QRCode.tsx                # QR code display (receive page)
-│   │   └── TxStatus.tsx              # Pending / confirmed / error state
-│   │
-│   └── pages/
-│       ├── Home.tsx                  # Balance + recent activity feed
-│       ├── Send.tsx                  # Send tUSD8 flow
-│       ├── Receive.tsx               # QR code + copy address
-│       └── Account.tsx               # Wallet manager (create / connect / export)
-│
-└── contracts/ (hardhat-qpay/)        # Hardhat smart contract development & deployment workspace
-    ├── contracts/
-    │   ├── UserAccount.sol           # On-chain user registration & account state
-    │   └── CreditToken.sol           # P2P payment & development ERC-20 token (CRDT)
-    ├── ignition/
-    │   ├── modules/
-    │   │   ├── CreditTokenDeployer.ts
-    │   │   └── CreditTokenShanghai.ts
-    │   └── deployments/
-    │       └── chain-44005/
-    │           ├── artifacts/
-    │           ├── build-info/
-    │           └── deployed_addresses.json
-    ├── scripts/                      # Hardhat deployment & utility scripts
-    ├── test/                         # Automated smart contract tests
-    └── hardhat.config.ts             # Hardhat configuration for QDay Testnet
-```
-
----
-
-## 8. Getting Started & Installation
+## 8. Getting Started
 
 ### Prerequisites
+* [Node.js](https://nodejs.org/) 22 or later
+* npm
+* Git
+* [MetaMask](https://metamask.io/) (optional if using the in-app wallet)
 
-- **Node.js** `v22+` and `npm` (or `pnpm` / `yarn`)
-- **Git** and **MetaMask** (or use QPay's built-in browser wallet)
-- **Hardhat** (for smart contract compilation, testing, and Hardhat Ignition deployment)
-- **Testnet Tokens:** Join the [QDay Discord](https://discord.gg/bYPhjmrSfK), verify your account, and run `/faucet <address>` to receive `1 tQDAY` + `5 tUSD8`.
+### Installation
 
-### 8.1 Frontend Setup (Vite + React)
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/rocker-bell/Qpay.git](https://github.com/rocker-bell/Qpay.git)
+   cd Qpay
+   ```
 
-1. **Clone and install dependencies:**
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-git clone [https://github.com/rocker-bell/Qpay.git](https://github.com/rocker-bell/Qpay.git)
-cd Qpay
-npm install         # or: pnpm install
-```
+3. **Environment configuration:**
+   Create a `.env.local` file in the root directory based on the project's environment example:
+   ```env
+   VITE_CREDIT_TOKEN_ADDRESS=
+   VITE_DEPLOY_BLOCK=
+   VITE_WC_PROJECT_ID=
+   VITE_RELAYER_URL=
+   ```
+   Populate the variables required by the features you enable.
 
-2. **Configure environment variables:**
+### Run the Application
 
-Copy `.env.example` to `.env.local` and populate the required values:
-
-```env
-VITE_CREDIT_TOKEN_ADDRESS=  # CreditToken contract address on Aevum testnet after deploy
-VITE_DEPLOY_BLOCK=          # Block number your contract was deployed at
-VITE_WC_PROJECT_ID=         # WalletConnect project ID (free at cloud.reown.com)
-VITE_RELAYER_URL=           # Optional: URL of your gasless relayer backend
-```
-
-3. **Run, build, or deploy:**
-
-```bash
-npm run dev         # Start local dev server at http://localhost:5173
-npm run build       # Build production bundle
-npm run preview     # Preview production build locally
-npm run deploy      # Build and push to gh-pages branch
-```
-
-### 8.2 Smart Contract Setup (Hardhat)
-
-> **Security Warning:** Never commit private keys or seed phrases to Git. Store secrets using Hardhat Keystore (`npx hardhat vars set`).
-
-## Active & Planned Contracts (QDay Aevum Testnet — Chain ID `44005`)
-
-- **Network:** QDay Aevum Testnet (`Chain ID: 44005`, Explorer: [explorer-test.qday.info](https://explorer-test.qday.info/))
-- **Deployment Framework:** Hardhat / Hardhat Ignition (`Solidity 0.8.39`, Shanghai EVM)
-- **Contract Owner:** Deployer wallet (`onlyOwner` access control via OpenZeppelin `Ownable`)
-
-| Contract | Status | Address | Deployment & Owner Details |
-| :--- | :--- | :--- | :--- |
-| **`CreditToken` (`CRDT`)** | **Active Reference Deployment** (`CreditTokenShanghai`) | [`0xa052d0744F093ff0175177C9370f806308d825c9`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9) | Deployed via Hardhat Ignition (`CreditTokenShanghai.ts`) on QDay Aevum Testnet and linked with `UserAccount` after testnet deployment. Initial `1,000,000 CRDT` minted to the deployer; additional `mint()` calls restricted to `onlyOwner`. |
-| **`UserAccount` (`UserAccount.sol`)** | **Deployed on Testnet** | [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) | Deployed via Hardhat / Hardhat Ignition to QDay Aevum Testnet (`Chain ID: 44005`) and linked with `CreditToken` after testnet deployment. Supports permissionless `register()` for users, with administrative controls isolated under the deployer `owner`. |
-
-### Deployment Notes
-
-- **Current Deployment (`CreditToken`):** `0xa052d0744F093ff0175177C9370f806308d825c9` is the active reference deployment (`CreditTokenShanghai`), superseding earlier development deployments (`0x371C68937d708Ff17cEE6bdb6C981d90a2074d13` and `0x899ef04Da48Ce4EE2f3911f86aBCE81C31696F4C`). Deployment records are stored in `ignition/deployments/chain-44005/deployed_addresses.json`.
-- **Deployed `UserAccount`:** Deployed on QDay Aevum Testnet (`Chain ID: 44005`) at [`0x07f9941C00Db33242023354559DD224CF677Db35`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35) via Hardhat / Hardhat Ignition, with administrative functions governed by the deploying `owner` wallet. Both `UserAccount` and `CreditToken` are linked after testnet deployment.
-
-**Compile & Deploy with Hardhat:**
-
-Configure the required Hardhat variables (`QDAY_RPC_TESTNET` and `TESTNET_PRIVATE_KEY`), then run:
+Start the local development server:
 
 ```bash
-# Compile contracts (Solidity 0.8.39, Shanghai EVM)
-npx hardhat compile
+npm run dev
+```
 
-# Deploy CreditToken via Hardhat Ignition
-npx hardhat ignition deploy ./ignition/modules/CreditTokenShanghai.ts --network qdayTestnet
+The application will be available at [http://localhost:5173](http://localhost:5173).
 
-# Inspect deployed addresses
-cat ignition/deployments/chain-44005/deployed_addresses.json
+### Build for Production
+
+```bash
+npm run build
 ```
 
 ---
 
-## 9. Aevum Helper SDK (`src/lib/aevum/`)
+## 9. Aevum Builder Challenge Alignment
 
-This folder vendors the `@aevum-kit/aevum` package locally. Import directly from `@/lib/aevum`:
-
-```ts
-import {
-  aevumTestnet,          // viem chain object (Chain ID 44005)
-  TUSD8_ADDRESS,         // "0x456569838f1d43009A91ebA4263147Afd7233483"
-  TUSD8_DECIMALS,        // 6
-  erc20Abi,              // balanceOf, approve, transfer, allowance
-  eip3009Abi,            // receiveWithAuthorization, authorizationState
-  creditTokenAbi,        // pay, payWithAuthorization, isPaid, paymentOf
-  paymentTypedData,      // builds EIP-712 typed data for signTypedData()
-  authorizationWindow,   // { validAfter: 0n, validBefore: now + Ns }
-  getLogsChunked,        // paginates eth_getLogs in <=1000-block chunks
-  txUrl,                 // "[https://explorer-test.qday.info/tx/0x](https://explorer-test.qday.info/tx/0x)..."
-  addressUrl,            // "[https://explorer-test.qday.info/address/0x](https://explorer-test.qday.info/address/0x)..."
-  isAnvilAccount,        // guards against public anvil keys on testnet
-} from "@/lib/aevum";
-```
-
-### `paymentTypedData(chainId, tokenAddress, message)`
-
-Builds the EIP-712 object to pass directly to `walletClient.signTypedData()`:
-
-```ts
-const { validAfter, validBefore } = authorizationWindow(600); // 10-min window
-
-const typedData = paymentTypedData(44005, TUSD8_ADDRESS, {
-  from: senderAddress,
-  to: creditTokenContractAddress,   // MUST be the CreditToken contract, not the recipient
-  value: parseUnits("5.00", 6),
-  validAfter,
-  validBefore,
-  nonce,                            // from CreditToken.authorizationNonce(transferId)
-});
-
-const sig = await walletClient.signTypedData({ account, ...typedData });
-```
-
-### `getLogsChunked(publicClient, options)`
-
-Reads contract events across any block range, automatically paginating into 1,000-block chunks:
-
-```ts
-const logs = await getLogsChunked(publicClient, {
-  address: CREDIT_TOKEN_ADDRESS,
-  event: parseAbiItem(
-    "event Paid(bytes32 indexed transferId, address indexed from, address indexed to, uint256 amount, string note)"
-  ),
-  fromBlock: DEPLOY_BLOCK,
-  onProgress: (done, total) => setProgress(Number((done * 100n) / total)),
-});
-```
-
----
-
-## 10. Aevum-Specific Engineering Notes
-
-| Gotcha | Detail & Workaround |
-| :--- | :--- |
-| **EVM: Shanghai** | No Cancun opcodes. Do not use `MCOPY`, `TSTORE`, `TLOAD`, or OpenZeppelin `*Transient` contracts. |
-| **Log Limit** | `eth_getLogs` allows a max of 1,000 blocks per RPC call — always use `getLogsChunked`. |
-| **No WebSocket** | Poll using `http()` transport; `watchContractEvent` over WebSocket will not connect. |
-| **Legacy Transactions** | Submit Type-0 transactions (`type: "legacy"` in `viem` / Hardhat network config). |
-| **Explorer Verification** | Automated explorer verification is not yet available — link the GitHub repository, commit hash, and `artifacts/build-info/` Standard JSON Input in challenge submissions. |
-| **Gas & Token Faucet** | Join [QDay Discord](https://discord.gg/bYPhjmrSfK), verify, and run `/faucet <address>` for `1 tQDAY` + `5 tUSD8`. |
-
----
-
-## 11. Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend Framework** | React 19 + TypeScript |
-| **Build Tool & Routing** | Vite 8, React Router v7 |
-| **Styling** | Pure CSS |
-| **Blockchain Client** | `viem` v2 (with `isAnvilAccount()` guard to block public local-node test keys on QDay Aevum Testnet) |
-| **Wallet Integration** | `metamask` |
-| **Chain Helpers** | `@/lib/aevum` (vendored from Aevum Starter Kit) |
-| **Smart Contracts** | Solidity (`^0.8.24` / `0.8.39`, Shanghai EVM), OpenZeppelin |
-| **Contract Tooling** | Hardhat & Hardhat Ignition |
-| **Deployment** | GitHub Pages (Frontend), QDay Aevum Testnet (Contracts) |
-
----
-
-## 12. Security & Access Control
-
-- **Scoped Authorizations & Anti-Replay:** EIP-3009 signatures cryptographically bind sender, spender (`CreditToken`), amount, validity window (`validBefore`), and unique `transferId` nonces.
-- **Encrypted Browser Key Storage:** In-app generated private keys are encrypted with a user password before saving to `localStorage`, and `isAnvilAccount()` prevents accidental use of public test keys on testnet.
-- **Role & Permission Separation:** `CreditToken` enforces `onlyOwner` minting while rejecting zero-address recipients and zero-value mints. `UserAccount` separates permissionless registration from owner-only administrative controls.
-- **Planned Hardening:** Reentrancy guards on payment hooks, configurable transaction limits, scoped session permissions with expiration, emergency pause controls, and expanded automated test coverage.
-- **Testnet Notice:** QPay is a testnet development project built for Aevum Builder Challenge #1 and is not intended for mainnet or production funds.
-
----
-
-## 13. Challenge Alignment, Roadmap & Future Vision
-
-### Aevum Builder Challenge #1 Alignment
+QPay was developed to address the challenge of making stablecoin payments accessible through a practical application.
 
 | Challenge Requirement | QPay Implementation |
 | :--- | :--- |
-| **Open-Source Codebase** | Public GitHub repository ([rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)) |
-| **Aevum Integration** | Native QDay Aevum Testnet (`Chain ID: 44005`) |
-| **Stablecoin Payments** | Gasless `tUSD8` P2P transfers via EIP-3009 (`CreditToken.sol`) |
-| **Smart Contracts** | `UserAccount.sol` ([`0x07f9941C...`](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)) and `CreditToken.sol` ([`0xa052d074...`](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)), linked after testnet deployment |
-| **Live Deployment** | `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) & `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) deployed via Hardhat on QDay Aevum Testnet and linked post-deployment |
-| **Simple Interface** | Mobile-first, Venmo-style DApp with in-browser wallet creation + MetaMask / chrome extension mode |
-| **Documentation** | Comprehensive architecture, SDK, and setup guide (this README) |
+| **Open-source codebase** | Public GitHub repository |
+| **Aevum integration** | Deployed on QDay Aevum Testnet |
+| **Stablecoin payment application** | `tUSD8` integration |
+| **Smart contracts** | `UserAccount` and `CreditToken` |
+| **Functional interface** | React-based payment application |
+| **End-to-end workflow** | Wallet connection, account operations, and transaction history |
+| **On-chain verification** | Transaction hashes and QDay Explorer links |
+| **Documentation** | Architecture, setup instructions, and contract information |
+
+---
+
+## 10. Future Development
+
+QPay is designed with the possibility of becoming more than a basic peer-to-peer payment application. Future development directions include:
+
+* **Gasless Payments:** Expand sponsored transactions using EIP-3009 and relayer infrastructure.
+* **Programmable Payments:** Introduce recurring payments and configurable spending rules.
+* **Smart Account Integration:** Explore more flexible account abstraction and wallet experiences.
+* **Agent Payments:** Enable autonomous agents to execute payments under clearly defined permissions.
+* **Enhanced Identity:** Develop more accessible on-chain user identity and account management.
+* **Mainnet Readiness:** Improve testing, security, and reliability ahead of potential production deployment.
+
+---
+
+## 11. Important Notice
+
+> **Disclaimer:** QPay currently operates on the **QDay Aevum Testnet**. All tokens used in the application are testnet assets and have no guaranteed real-world monetary value. The application is a development project and is not intended for managing real funds.
+
+---
+
+## 12. Links & Resources
+
+* **GitHub Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)
+* **QDay Website:** [qday.io](https://qday.io/)
+* **QDay Explorer:** [explorer-test.qday.info](https://explorer-test.qday.info/)
+* **Aevum Starter Kit:** [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit)
+* **Aevum Builder Challenge Discord:** [discord.gg/bYPhjmrSfK](https://discord.gg/bYPhjmrSfK)
+
+---
+
+
 
 ### Development Roadmap
 
 - [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet, and link both contracts after testnet deployment.
 - [x] **Phase 2 — Mobile-First DApp & Gasless UX:** Implement in-browser encrypted wallet creation, MetaMask connection, EIP-3009 `tUSD8` transfers, QR code receiving, and chunked on-chain activity feeds.
 - [x] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) and `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) account links directly into user profiles, and host a public gasless relayer.
-- [ ] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
+- [x] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
 
 ### Long-Term Vision
 
@@ -529,7 +262,7 @@ Beyond human-to-human Venmo-style transfers, QPay aims to serve as a programmabl
 
 ---
 
-## 14. Links, Credits & License
+## 13. Links, Credits & License
 
 ### Links & Resources
 
@@ -557,6 +290,10 @@ Only the owner (rocker_bell) or explicitly designated parties may use, copy, mod
 
 Any unauthorized use, reproduction, modification, or distribution by others is strictly prohibited.
 
+<p align="center">
+  <em>Built for the Aevum Builder Challenge #1 — powered by QDay.</em>
+</p>
+
 ## Note
 
 This project and repository are actively maintained and regularly updated.
@@ -564,3 +301,5 @@ This project and repository are actively maintained and regularly updated.
 
 Released under the **MIT License** — © 2026 QPay Contributors.  
 See the repository's `LICENSE` file for full terms.
+
+
