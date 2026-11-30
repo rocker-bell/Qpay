@@ -1,7 +1,7 @@
 # QPay — Simple, Programmable Payments on QDay
 
 <p align="center">
-  <strong>A Venmo-style payment application built on the QDay Aevum Testnet.</strong><br />
+  <strong>A payment application built on the QDay Aevum Testnet.</strong><br />
   Send, receive, and manage digital payments through a simple interface, powered by blockchain technology.
 </p>
 
@@ -15,7 +15,7 @@
 
 ## 1. Introduction
 
-**QPay** is a simple, Venmo-style payment application built on the **QDay Aevum Testnet**.
+**QPay** is a simple, payment application built on the **QDay Aevum Testnet**.
 
 It aims to make blockchain payments more accessible by providing a familiar payment experience without requiring users to interact directly with smart contracts. Users can create an in-app wallet or connect an existing wallet, manage their account, and send or receive digital assets through an intuitive interface.
 
@@ -224,7 +224,7 @@ QPay is designed with the possibility of becoming more than a basic peer-to-peer
 
 * **Gasless Payments:** Expand sponsored transactions using EIP-3009 and relayer infrastructure.
 * **Programmable Payments:** Introduce recurring payments and configurable spending rules.
-* **Wallet-Extension integration:** Develop and publish a QPay browser extension for Google Chrome, enabling users to connect and manage their wallets directly through the extension. (Qpay can already be build for extension mode in google chrome using npm run build:extension but the system integration itself needs to be refactored for direct communication with tQday without any third-parties)
+* **Wallet-Extension integration:** Develop and publish a QPay browser extension for Google Chrome, enabling users to connect and manage their wallets directly through the extension. (Qpay can already be build for extension mode in google chrome using npm run build:extension but the system integration itself needs to be refactored for direct communication with Qday Network without any third-parties)
 * **Smart Account Integration:** Explore more flexible account abstraction and wallet experiences.
 * **Agent Payments:** Enable autonomous agents to execute payments under clearly defined permissions.
 * **Enhanced Identity:** Develop more accessible on-chain user identity and account management.
@@ -238,13 +238,21 @@ QPay is designed with the possibility of becoming more than a basic peer-to-peer
 
 ---
 
-## 12. Links & Resources
 
-* **GitHub Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)
-* **QDay Website:** [qday.io](https://qday.io/)
-* **QDay Explorer:** [explorer-test.qday.info](https://explorer-test.qday.info/)
-* **Aevum Starter Kit:** [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit)
-* **Aevum Builder Challenge Discord:** [discord.gg/bYPhjmrSfK](https://discord.gg/bYPhjmrSfK)
+
+
+## 13. Links, and Resources
+
+
+
+- **QPay GitHub Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)
+- **QDay Testnet Explorer:** [explorer-test.qday.info](https://explorer-test.qday.info/)
+- **CreditToken (`CRDT`) Contract:** [0xa052d0744F093ff0175177C9370f806308d825c9](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)
+- **UserAccount Contract:** [0x07f9941C00Db33242023354559DD224CF677Db35](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
+- **Aevum Starter Kit:** [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit)
+- **QDay Official Website:** [qday.io](https://qday.io/)
+- **Aevum Challenge Discord:** [discord.gg/bYPhjmrSfK](https://discord.gg/bYPhjmrSfK)
+
 
 ---
 
@@ -255,30 +263,19 @@ QPay is designed with the possibility of becoming more than a basic peer-to-peer
 - [x] **Phase 1 — Smart Contract Foundation:** Build and deploy `CreditToken (CRDT)` and `UserAccount` on Shanghai EVM with Hardhat for QDay Testnet, and link both contracts after testnet deployment.
 - [x] **Phase 2 — Mobile-First DApp & Gasless UX:** Implement in-browser encrypted wallet creation, MetaMask connection, EIP-3009 `tUSD8` transfers, QR code receiving, and chunked on-chain activity feeds.
 - [x] **Phase 3 — Unified Identity & Relayer Deployment:** Wire `UserAccount` (`0x07f9941C00Db33242023354559DD224CF677Db35`) and `CreditToken` (`0xa052d0744F093ff0175177C9370f806308d825c9`) account links directly into user profiles, and host a public gasless relayer.
-- [x] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
+- [] **Phase 4 — Autonomous & Programmable Payments:** Introduce scoped session permissions, spending policies, recurring payment schedules, and agent-to-agent payment workflows.
 
 ### Long-Term Vision
 
-Beyond human-to-human Venmo-style transfers, QPay aims to serve as a programmable payment layer on QDay where **humans, merchants, and autonomous AI agents** can transact under explicit on-chain permissions, auditable account identities, and enforceable spending limits.
+Beyond human-to-human style transfers, QPay aims to serve as a programmable payment layer on QDay where **humans, merchants, and autonomous AI agents** can transact under explicit on-chain permissions, auditable account identities, and enforceable spending limits.
 
 ---
-
-## 13. Links, Credits & License
-
-### Links & Resources
-
-- **QPay GitHub Repository:** [github.com/rocker-bell/Qpay](https://github.com/rocker-bell/Qpay)
-- **QDay Testnet Explorer:** [explorer-test.qday.info](https://explorer-test.qday.info/)
-- **CreditToken (`CRDT`) Contract:** [0xa052d0744F093ff0175177C9370f806308d825c9](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)
-- **UserAccount Contract:** [0x07f9941C00Db33242023354559DD224CF677Db35](https://explorer-test.qday.info/address/0x07f9941C00Db33242023354559DD224CF677Db35)
-- **Aevum Starter Kit:** [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit)
-- **QDay Official Website:** [qday.io](https://qday.io/)
-- **Aevum Challenge Discord:** [discord.gg/bYPhjmrSfK](https://discord.gg/bYPhjmrSfK)
 
 ### Credits
 
 - **Aevum Starter Kit** — [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit) (MIT, © 2026 PQA Labs)
 - **QDay Network** — [qday.io](https://qday.io)
+- **any third-party soruces or technology that was used in the development of Qpay and integration with Qday network**
 
 
 ## License
