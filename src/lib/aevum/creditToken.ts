@@ -236,7 +236,20 @@ export async function getTokenOwner(): Promise<Address> {
 // USER BALANCE
 // ==========================================
 
-export async function getUserBalance(
+// export async function getUserBalance(
+//   userAddress: Address
+// ): Promise<bigint> {
+//   const tokenAddress = await getCreditTokenAddress();
+
+//   return publicClient.readContract({
+//     address: tokenAddress,
+//     abi: creditTokenAbi,
+//     functionName: "balanceOf",
+//     args: [userAddress],
+//   });
+// }
+
+export async function getCreditTokenBalance(
   userAddress: Address
 ): Promise<bigint> {
   const tokenAddress = await getCreditTokenAddress();
@@ -254,7 +267,7 @@ export async function getFormattedUserBalance(
   userAddress: Address
 ): Promise<string> {
   const [balance, decimals] = await Promise.all([
-    getUserBalance(userAddress),
+    getCreditTokenBalance(userAddress),
     getTokenDecimals(),
   ]);
 

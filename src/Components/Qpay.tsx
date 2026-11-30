@@ -229,7 +229,7 @@
 
 import React, { useState } from "react";
 import "../Styles/Qpay.css";
-
+import type { EIP1193Provider } from "viem";
 import WalletModal, {
   type ModalMode,
 } from "../utils/WalletModal";
@@ -250,27 +250,56 @@ const Qpay: React.FC = () => {
     setModal(null);
   };
 
-  // SUCCESSFUL WALLET CONNECTION
-  const handleConnected = (address: string) => {
-    setWallet(address);
-    setModal(null);
-  };
+  // // SUCCESSFUL WALLET CONNECTION
+  // const handleConnected = (address: string) => {
+  //   setWallet(address);
+  //   setModal(null);
+  // };
 
-  // DISCONNECT WALLET
-  const handleDisconnect = () => {
-    setWallet("");
-    setModal(null);
-  };
+  // // DISCONNECT WALLET
+  // const handleDisconnect = () => {
+  //   setWallet("");
+  //   setModal(null);
+  // };
 
-  // SHOW SUCCESS DASHBOARD AFTER CONNECTION
-  if (wallet) {
-    return (
-      <WalletSuccess
-        address={wallet}
-        onDisconnect={handleDisconnect}
-      />
-    );
-  }
+  // // SHOW SUCCESS DASHBOARD AFTER CONNECTION
+  // if (wallet) {
+  //   return (
+  //     <WalletSuccess
+  //       address={wallet}
+  //       onDisconnect={handleDisconnect}
+  //     />
+  //   );
+  // }
+ 
+
+const [walletProvider, setWalletProvider] =
+  useState<EIP1193Provider | null>(null);
+
+const handleConnected = (
+  address: string,
+  provider: EIP1193Provider
+) => {
+  setWallet(address);
+  setWalletProvider(provider);
+  setModal(null);
+};
+
+const handleDisconnect = () => {
+  setWallet("");
+  setWalletProvider(null);
+  setModal(null);
+};
+
+if (wallet && walletProvider) {
+  return (
+    <WalletSuccess
+      address={wallet}
+      provider={walletProvider}
+      onDisconnect={handleDisconnect}
+    />
+  );
+}
 
   return (
     <main className="qpay">
