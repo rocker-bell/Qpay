@@ -38,16 +38,16 @@ export function useTokenTransfer({
   const [transferSuccessMessage, setTransferSuccessMessage] = useState("");
   const [transferHash, setTransferHash] = useState("");
 
-  const resetTransfer = () => {
-    setRecipientAddress("");
-    setTransferAmount("");
-    setRecipientStatus("");
-    setTransferProcessing(false);
-    setTransferStatusMessage("");
-    setTransferError("");
-    setTransferSuccessMessage("");
-    setTransferHash("");
-  };
+//   const resetTransfer = () => {
+//     setRecipientAddress("");
+//     setTransferAmount("");
+//     setRecipientStatus("");
+//     setTransferProcessing(false);
+//     setTransferStatusMessage("");
+//     setTransferError("");
+//     setTransferSuccessMessage("");
+//     setTransferHash("");
+//   };
 
   const executeTransfer = async () => {
     if (transferProcessing) return;

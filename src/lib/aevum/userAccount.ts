@@ -292,17 +292,17 @@ export async function withdrawFromUserAccount(
   return hash;
 }
 
-async function waitForSuccess(hash: `0x${string}`) {
-  const receipt = await publicClient.waitForTransactionReceipt({
-    hash,
-  });
+// async function waitForSuccess(hash: `0x${string}`) {
+//   const receipt = await publicClient.waitForTransactionReceipt({
+//     hash,
+//   });
 
-  if (receipt.status !== "success") {
-    throw new Error("Transaction failed on-chain.");
-  }
+//   if (receipt.status !== "success") {
+//     throw new Error("Transaction failed on-chain.");
+//   }
 
-  return receipt;
-}
+//   return receipt;
+// }
 
 // export async function transferToUserAccount(
 //   provider: EIP1193Provider,
