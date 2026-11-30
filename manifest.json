@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "MarketRadar",
+  "name": "Qpay",
   "version": "1.0.0",
   "description": "Real-time crypto market intelligence & anomaly scanner powered by CoinMarketCap API",
   "icons": {
@@ -10,7 +10,7 @@
   },
   "permissions": ["sidePanel"],
   "action": {
-    "default_title": "Open MarketRadar Side Panel"
+    "default_title": "Open Qpay Side Panel"
   },
   "side_panel": {
     "default_path": "index.html"

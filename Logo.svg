@@ -1,0 +1,21 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 185 60"
+  width="140"
+  height="45"
+  fill="none"
+  aria-label="Qpay logo"
+>
+  <text
+    x="6"
+    y="44"
+    fontFamily="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize="40"
+    fontWeight="700"
+    letterSpacing="-0.03em"
+  >
+    <tspan fill="#F4BC43">Q</tspan>
+    <tspan fill="#FFFFFF">pay</tspan>
+  </text>
+  <circle cx="122" cy="14" r="5" fill="#2F7DF6" />
+</svg>
