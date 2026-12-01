@@ -1,0 +1,534 @@
+
+.success-page {
+  min-height: 100vh;
+  padding: 0 8%;
+  color: #f6f7fb;
+  background-color: #070a10;
+  background-image:
+    linear-gradient(rgba(65,104,172,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65,104,172,.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.success-header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.success-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.connected-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #69dba3;
+}
+
+.connected-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #69dba3;
+}
+
+.disconnect-btn {
+  padding: 10px 16px;
+  color: #fff;
+  background: #151e30;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.success-welcome {
+  padding: 55px 0 35px;
+}
+
+.success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #69dba3;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.success-welcome h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  letter-spacing: -2px;
+}
+
+.success-welcome h1 span {
+  color: #f3c94f;
+}
+
+.success-welcome p {
+  margin-top: 13px;
+  color: #8993a6;
+  font-size: 14px;
+}
+
+.account-card {
+  padding: 27px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #152139, #0d1422);
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.account-card-top,
+.account-card-bottom,
+.account-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-card-top {
+  color: #8993a6;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.account-network {
+  color: #f3c94f;
+  letter-spacing: 0;
+}
+
+.account-address {
+  margin: 25px 0;
+  gap: 15px;
+}
+
+.account-address span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: white;
+}
+
+.account-address button {
+  flex-shrink: 0;
+  background: rgba(243,201,79,.12);
+  color: #f3c94f;
+  border: 1px solid rgba(243,201,79,.2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.account-divider {
+  height: 1px;
+  background: rgba(255,255,255,.1);
+  margin-bottom: 23px;
+}
+
+.account-card-bottom {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.account-card-bottom div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-card-bottom small {
+  font-size: 9px;
+  color: #8993a6;
+  letter-spacing: 1px;
+}
+
+.account-card-bottom strong {
+  font-size: 12px;
+}
+
+.active-status {
+  color: #69dba3;
+}
+
+.success-balance,
+.success-operations,
+.success-activity {
+  margin-top: 42px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.section-heading small {
+  font-size: 9px;
+  color: #8993a6;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  margin-top: 7px;
+  font-size: 19px;
+}
+
+.mock-label {
+  font-size: 9px;
+  color: #f3c94f;
+  background: rgba(243,201,79,.1);
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+
+.balance-panel {
+  min-height: 165px;
+  padding: 27px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #192d51, #10192a);
+  border: 1px solid rgba(40,103,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.balance-panel span {
+  color: #a6b3c9;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.balance-panel h2 {
+  margin-top: 12px;
+  font-size: 35px;
+}
+
+.balance-panel h2 small {
+  font-size: 15px;
+  color: #f3c94f;
+}
+
+.balance-panel p {
+  margin-top: 9px;
+  color: #8993a6;
+  font-size: 10px;
+}
+
+.balance-symbol {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(243,201,79,.13);
+  color: #f3c94f;
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.operation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.operation-card {
+  min-height: 145px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,.1);
+  background: #101827;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.operation-card:hover {
+  transform: translateY(-4px);
+  border-color: #f3c94f;
+}
+
+.operation-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.operation-icon.gold {
+  background: rgba(243,201,79,.13);
+  color: #f3c94f;
+}
+
+.operation-icon.blue {
+  background: rgba(40,103,255,.16);
+  color: #6c98ff;
+}
+
+.operation-icon.purple {
+  background: rgba(160,110,255,.15);
+  color: #b493ff;
+}
+
+.operation-card strong {
+  font-size: 13px;
+}
+
+.operation-card small {
+  color: #8993a6;
+  font-size: 10px;
+}
+
+.activity-list {
+  background: #101827;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 5px 22px;
+}
+
+.activity-item {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.activity-icon.received {
+  color: #69dba3;
+  background: rgba(105,219,163,.12);
+}
+
+.activity-icon.sent {
+  color: #f3c94f;
+  background: rgba(243,201,79,.12);
+}
+
+.activity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.activity-info strong {
+  font-size: 12px;
+}
+
+.activity-info small {
+  color: #8993a6;
+  font-size: 10px;
+}
+
+.activity-positive,
+.activity-negative {
+  font-size: 11px;
+}
+
+.activity-positive {
+  color: #69dba3;
+}
+
+.activity-negative {
+  color: #f3c94f;
+}
+
+.success-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 35px 0;
+  margin-top: 35px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #667187;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .success-page {
+    padding: 0 20px;
+  }
+
+  .success-header {
+    height: 72px;
+  }
+
+  .success-header-right {
+    gap: 10px;
+  }
+
+  .connected-status {
+    font-size: 10px;
+  }
+
+  .disconnect-btn {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .account-card {
+    padding: 19px;
+  }
+
+  .account-card-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .account-address {
+    align-items: flex-start;
+  }
+
+  .account-address span {
+    font-size: 10px;
+  }
+
+  .operation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .operation-card {
+    min-height: 100px;
+  }
+
+  .balance-panel h2 {
+    font-size: 27px;
+  }
+
+  .activity-item {
+    gap: 9px;
+  }
+
+  .activity-info strong {
+    font-size: 10px;
+  }
+
+  .activity-positive,
+  .activity-negative {
+    font-size: 9px;
+  }
+
+  .success-footer {
+    font-size: 9px;
+  }
+}
+
+
+/* TQDAY TRANSFER MODAL ADDITIONS */
+
+.wallet-modal input[type="text"],
+.wallet-modal input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wallet-modal input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wallet-modal a {
+  word-break: break-word;
+}
+
+.wallet-modal .wallet-security {
+  overflow-wrap: anywhere;
+}
+
+.wallet-modal .metamask-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   QPAY MODAL INPUT STYLING
+========================================== */
+
+.wallet-modal input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  margin: 10px 0 20px;
+
+  background: #101827;
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-family: inherit;
+
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* Placeholder */
+
+.wallet-modal input::placeholder {
+  color: #667187;
+  opacity: 1;
+}
+
+/* Focus */
+
+.wallet-modal input:focus {
+  border-color: #f3c94f;
+  background: #131e30;
+  box-shadow: 0 0 0 3px rgba(243, 201, 79, 0.10);
+}
+
+/* Disabled */
+
+.wallet-modal input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Remove default number input arrows */
+
+.wallet-modal input::-webkit-inner-spin-button,
+.wallet-modal input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.wallet-modal input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .wallet-modal input {
+    height: 48px;
+    font-size: 13px;
+  }
+}

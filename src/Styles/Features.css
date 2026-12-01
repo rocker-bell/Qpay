@@ -1,0 +1,73 @@
+
+.qpay-features-page {
+  position: relative;
+  z-index: 1;
+  min-height: 650px;
+  padding: 100px 0;
+}
+
+.qpay-features-heading {
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.qpay-features-heading > span {
+  color: var(--q-gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.qpay-features-heading h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  margin-top: 20px;
+  letter-spacing: -2px;
+}
+
+.qpay-features-heading p {
+  color: var(--q-muted);
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+.qpay-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.qpay-feature-card {
+  padding: 32px;
+  background: linear-gradient(145deg, #141e32, #0a101d);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  transition: .25s;
+}
+
+.qpay-feature-card:hover {
+  border-color: rgba(243,201,79,.5);
+  transform: translateY(-5px);
+}
+
+.qpay-feature-card > span {
+  color: var(--q-gold);
+  font-size: 27px;
+}
+
+.qpay-feature-card h3 {
+  margin-top: 23px;
+  font-size: 19px;
+}
+
+.qpay-feature-card p {
+  color: var(--q-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .qpay-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
