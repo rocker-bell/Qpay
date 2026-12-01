@@ -1,4 +1,4 @@
-# QPay — Simple, Programmable Payments on QDay
+# QPay — blockchain-based, Programmable Payments on QDay
 
 <p align="center">
   <strong>A payment application built on the QDay Aevum Testnet.</strong><br />
@@ -15,7 +15,7 @@
 
 ## 1. Introduction
 
-**QPay** is a simple, payment application built on the **QDay Aevum Testnet**.
+**QPay** is a blockchain-based, payment application built on the **QDay Aevum Testnet**.
 
 It aims to make blockchain payments more accessible by providing a familiar payment experience without requiring users to interact directly with smart contracts. Users can create an in-app wallet or connect an existing wallet, manage their account, and send or receive digital assets through an intuitive interface.
 
