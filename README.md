@@ -296,6 +296,4 @@ Any unauthorized use, reproduction, modification, or distribution by others is s
 > This project and repository are actively maintained and regularly updated.
 
 
->> Released under the **MIT License** — © 2026 QPay Contributors. See the repository's `LICENSE` file for full terms.
-
 
