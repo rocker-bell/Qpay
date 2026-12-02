@@ -292,12 +292,10 @@ Any unauthorized use, reproduction, modification, or distribution by others is s
   <em>Built for the Aevum Builder Challenge #1 — powered by QDay.</em>
 </p>
 
-## Note
 
-This project and repository are actively maintained and regularly updated.
+> This project and repository are actively maintained and regularly updated.
 
 
-Released under the **MIT License** — © 2026 QPay Contributors.  
-See the repository's `LICENSE` file for full terms.
+>> Released under the **MIT License** — © 2026 QPay Contributors. See the repository's `LICENSE` file for full terms.
 
 
