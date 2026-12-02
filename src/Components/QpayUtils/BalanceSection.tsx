@@ -2,6 +2,7 @@
 interface BalanceSectionProps {
   crdtBalance: string;
   accountBalance: string;
+  tusdBalance: string;
   loadingBalance: boolean;
   balanceError: string;
   onRefresh: () => void;
@@ -10,6 +11,7 @@ interface BalanceSectionProps {
 export const BalanceSection: React.FC<BalanceSectionProps> = ({
   crdtBalance,
   accountBalance,
+  tusdBalance,
   loadingBalance,
   balanceError,
   onRefresh,
@@ -69,6 +71,22 @@ export const BalanceSection: React.FC<BalanceSectionProps> = ({
         </div>
 
         <div className="balance-symbol">Q</div>
+      </div>
+       <div className="balance-panel account-balance-panel">
+      <div>
+          <span>tusd TOKEN BALANCE</span>
+
+          <h2>
+            {loadingBalance ? "Loading..." : tusdBalance}
+            {!loadingBalance && <small> Tusd</small>}
+          </h2>
+
+          <p>
+            Your available tusdBalance balance.
+          </p>
+        </div>
+
+        <div className="balance-symbol">tusd</div>
       </div>
     </section>
   );

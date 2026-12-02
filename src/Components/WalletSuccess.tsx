@@ -76,6 +76,7 @@ const WalletSuccess: React.FC<WalletSuccessProps> = ({
       <BalanceSection
         crdtBalance={balances.crdtBalance}
         accountBalance={balances.accountBalance}
+        tusdBalance={balances.tusdBalance}
         loadingBalance={balances.loadingBalance}
         balanceError={balances.balanceError}
         onRefresh={() => void balances.loadBalances()}

@@ -222,14 +222,14 @@
 }
 
 .balance-symbol {
-  width: 65px;
-  height: 65px;
+  width: 75px;
+  height: 75px;
   display: grid;
   place-items: center;
   border-radius: 18px;
   background: rgba(243,201,79,.13);
   color: #f3c94f;
-  font-size: 35px;
+  font-size: 20px;
   font-weight: 800;
 }
 
