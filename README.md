@@ -91,21 +91,24 @@ src/
 ├── Styles/
 └── utils/
 
-
-|        File	                     |                             Responsibility                                   |
-WalletSuccess.tsx	Main wallet      | dashboard. Connects balance, history, deposit, withdrawal, and transfer hooks. (Main integration point)
-QpayUtils/BalanceSection.tsx	     | Displays QPAY, CRDT, and tUSDT8 external and internal balances.
-QpayUtils/OperationModal.tsx	     |  Deposit and withdrawal modal, including asset selection and amount input.
-QpayUtils/TransferModal.tsx	       | Transfer interface for recipient address, amount, and asset selection.
-QpayUtils/ActivitySection.tsx	     | Displays transaction history, direction, asset, and amount.
-QpayUtils/ActivityModal.tsx	       | Shows transaction details, hash, date, asset, and explorer link.
-QpayUtils/OperationsSection.tsx	   | Displays available wallet operations.
-QpayUtils/AccountCard.tsx	         | Displays account-related information.
-QpayUtils/WelcomeSection.tsx	     | Wallet welcome area.
-QpayUtils/SuccessHeader.tsx	Wallet | dashboard header.
-QpayUtils/SuccessFooter.tsx	Wallet | dashboard footer.
-
 ```
+
+
+| File | Responsibility |
+| --- | --- |
+| `WalletSuccess.tsx` | Main wallet dashboard. Connects balance, history, deposit, withdrawal, and transfer hooks. (Main integration point) |
+| `QpayUtils/BalanceSection.tsx` | Displays QPAY, CRDT, and tUSDT8 external and internal balances. |
+| `QpayUtils/OperationModal.tsx` | Deposit and withdrawal modal, including asset selection and amount input. |
+| `QpayUtils/TransferModal.tsx` | Transfer interface for recipient address, amount, and asset selection. |
+| `QpayUtils/ActivitySection.tsx` | Displays transaction history, direction, asset, and amount. |
+| `QpayUtils/ActivityModal.tsx` | Shows transaction details, hash, date, asset, and explorer link. |
+| `QpayUtils/OperationsSection.tsx` | Displays available wallet operations. |
+| `QpayUtils/AccountCard.tsx` | Displays account-related information. |
+| `QpayUtils/WelcomeSection.tsx` | Wallet welcome area. |
+| `QpayUtils/SuccessHeader.tsx` | Wallet dashboard header. |
+| `QpayUtils/SuccessFooter.tsx` | Wallet dashboard footer. |
+
+
 
 Main integration point: WalletSuccess.tsx
 
@@ -136,14 +139,15 @@ It coordinates the interface but delegates blockchain operations to the hooks.
 
 * Wallet business logic
 > Location: src/hooks/
-```bash
+
 These files contain the React logic behind the wallet.
-| File	                   |                 Responsibility                                                                   |
-useWalletBalances.ts	     | Retrieves and formats external and internal balances for QPAY, CRDT and tUSDT8.
-useWalletOperations.ts	   | Handles deposits and withdrawals for native QPAY and ERC-20 tokens, including required approvals.
-useTokenTransfer.ts	       | Handles multi-asset peer-to-peer transfers, registration checks, internal balance validation and transaction confirmation.
-useTransactionHistory.ts	 | Connects the wallet interface to the transaction history service and provides activity data.
-```
+| File | Responsibility |
+| --- | --- |
+| `useWalletBalances.ts` | Retrieves and formats external and internal balances for QPAY, CRDT, and tUSDT8. |
+| `useWalletOperations.ts` | Handles deposits and withdrawals for native QPAY and ERC-20 tokens, including required approvals. |
+| `useTokenTransfer.ts` | Handles multi-asset peer-to-peer transfers, registration checks, internal balance validation, and transaction confirmation. |
+| `useTransactionHistory.ts` | Connects the wallet interface to the transaction history service and provides activity data. |
+
 + useWalletBalances.ts
 
 Retrieves:
@@ -180,12 +184,13 @@ Retrieves transaction history through the wallet history service and makes the r
 * Services – Supporting logic
 
 > Location: src/services/
-```bash
-|   File	                |          Responsibility                                          |
-walletValidation.ts	      |     Validates the connected wallet and network before blockchain operations.
-walletErrors.ts	          |     Converts blockchain and wallet errors into understandable messages.
-walletHistory.ts	        |     Reads UserAccount transaction events, identifies assets, formats metadata and retrieves block timestamps.
-```
+
+| File | Responsibility |
+| --- | --- |
+| `walletValidation.ts` | Validates the connected wallet and network before blockchain operations. |
+| `walletErrors.ts` | Converts blockchain and wallet errors into understandable messages. |
+| `walletHistory.ts` | Reads UserAccount transaction events, identifies assets, formats metadata, and retrieves block timestamps. |
+
 
 + walletHistory.ts
 
@@ -245,21 +250,20 @@ WalletModal.tsx	Reusable wallet modal or wallet connection interface.
 
 >Location: src/lib/aevum/
 
-```bash
 This layer communicates with the deployed smart contracts.
-|     File	          |         Responsibility                                                     |
-chain.ts	            |  Network configuration, including Aevum Testnet and chain ID.
-contracts.ts	        |  Contract addresses, ERC-20 ABI and token constants.
-userAccount.ts	      |  UserAccount interactions: registration, internal balances, deposits, withdrawals and native transfers.
-creditToken.ts	      |  CRDT contract interactions, token balance, decimals and approvals.
-tusd.ts	              |  tUSDT8 balance retrieval and related token functionality.
-eip3009.ts	          |  EIP-3009 authorization and transfer functionality.
-anvil.ts	            |  Anvil-related blockchain configuration or utilities.
-index.ts	            |  Shared exports from the Aevum integration layer.
-logs.ts	              |  Blockchain log-related utilities.
-Mailer.ts	            |  Mailer integration.
 
-```
+| File | Responsibility |
+| --- | --- |
+| `chain.ts` | Network configuration, including Aevum Testnet and chain ID. |
+| `contracts.ts` | Contract addresses, ERC-20 ABI, and token constants. |
+| `userAccount.ts` | UserAccount interactions: registration, internal balances, deposits, withdrawals, and native transfers. |
+| `creditToken.ts` | CRDT contract interactions, token balance, decimals, and approvals. |
+| `tusd.ts` | tUSDT8 balance retrieval and related token functionality. |
+| `eip3009.ts` | EIP-3009 authorization and transfer functionality. |
+| `anvil.ts` | Anvil-related blockchain configuration or utilities. |
+| `index.ts` | Shared exports from the Aevum integration layer. |
+| `logs.ts` | Blockchain log-related utilities. |
+| `Mailer.ts` | Mailer integration. |
 
 ### Architecture Overview
 
