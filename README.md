@@ -270,23 +270,6 @@ This layer communicates with the deployed smart contracts.
 ```mermaid
 flowchart TD
     A[User] --> B[QPay React Application]
-    B --> C[Wallet Layer]
-    C --> D[MetaMask]
-    C --> E[In-App Wallet]
-    D --> F[viem Blockchain Integration]
-    E --> F
-    F --> G[QDay Aevum Testnet]
-    G --> H[UserAccount Contract]
-    G --> I[CreditToken Contract]
-    G --> J[tUSD8 Stablecoin]
-    H --> K[Account Management]
-    I --> L[Token Operations]
-    J --> M[Stablecoin Payments]
-```
-
-```mermaid
-flowchart TD
-    A[User] --> B[QPay React Application]
 
     B --> C[Wallet Layer]
     C --> D[MetaMask]
