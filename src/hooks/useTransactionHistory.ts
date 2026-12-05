@@ -1,7 +1,5 @@
-
 import { useCallback, useEffect, useState } from "react";
 import type { Address } from "viem";
-
 import type { AccountTransaction } from "../types/wallet.types";
 import { getWalletTransactionHistory } from "../services/walletHistory";
 

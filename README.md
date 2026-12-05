@@ -28,8 +28,8 @@ QPay is developed as part of **Aevum Builder Challenge #1**, which encourages de
 * **Wallet Creation:** Generate a new wallet directly within the application.
 * **Wallet Connection:** Connect an existing wallet through MetaMask.
 * **Account Registration:** Register an account on-chain through the QPay `UserAccount` smart contract.
-* **Deposit & Withdrawal:** Move supported testnet assets between the connected wallet and the QPay account.
-* **Peer-to-Peer Transfers:** Send supported assets to other registered users.
+* **Deposit & Withdrawal:** Move supported testnet assets between the connected wallet and the QPay account. (extended to TQday (testnet native token), tusdT8, CreditToken(CRDT))
+* **Peer-to-Peer Transfers:** Send supported assets (TQday, tusdT8, CRDT) to other registered users to their Qpay UserAccount (can be later whithdrawn to userWallet).
 * **Balance Management:** View account balances and available funds.
 * **Transaction History:** Review deposits, withdrawals, and transfers with blockchain timestamps.
 * **Transaction Verification:** Access transaction hashes and verify activity through the QDay Explorer.
@@ -74,30 +74,275 @@ QPay is organized into three main layers:
 | **Blockchain Integration** | Wallet interaction, contract calls, event retrieval, and transaction handling |
 | **Smart Contracts** | Account registration, account management, and token operations |
 
+## Project folder structure and responsibilities
+
+#### Main Application Structure
+
+```bash
+
+src/
+├── Components/
+├── hooks/
+├── lib/
+│   └── aevum/
+├── services/
+├── types/
+├── constants/
+├── Styles/
+└── utils/
+
+```
+
+
+| File | Responsibility |
+| --- | --- |
+| `WalletSuccess.tsx` | Main wallet dashboard. Connects balance, history, deposit, withdrawal, and transfer hooks. (Main integration point) |
+| `QpayUtils/BalanceSection.tsx` | Displays QPAY, CRDT, and tUSDT8 external and internal balances. |
+| `QpayUtils/OperationModal.tsx` | Deposit and withdrawal modal, including asset selection and amount input. |
+| `QpayUtils/TransferModal.tsx` | Transfer interface for recipient address, amount, and asset selection. |
+| `QpayUtils/ActivitySection.tsx` | Displays transaction history, direction, asset, and amount. |
+| `QpayUtils/ActivityModal.tsx` | Shows transaction details, hash, date, asset, and explorer link. |
+| `QpayUtils/OperationsSection.tsx` | Displays available wallet operations. |
+| `QpayUtils/AccountCard.tsx` | Displays account-related information. |
+| `QpayUtils/WelcomeSection.tsx` | Wallet welcome area. |
+| `QpayUtils/SuccessHeader.tsx` | Wallet dashboard header. |
+| `QpayUtils/SuccessFooter.tsx` | Wallet dashboard footer. |
+
+
+
+Main integration point: WalletSuccess.tsx
+
+This component coordinates the wallet interface and connects the hooks:
+
+```bash
+
+const { balances, loadBalances } = useWalletBalances(...);
+
+const { transactions, loadHistory } =
+  useTransactionHistory(...);
+
+const operations = useWalletOperations(...);
+
+const transfer = useTokenTransfer(...);
+
+```
+
+Its responsibilities include:
+1. Loading wallet balances.
+2. Loading transaction history.
+3. Managing the selected deposit and withdrawal asset.
+4. Managing the selected transfer asset.
+5. Opening and closing wallet modals.
+6. Refreshing balances and activity after successful operations.
+It coordinates the interface but delegates blockchain operations to the hooks.
+
+
+* Wallet business logic
+> Location: src/hooks/
+
+These files contain the React logic behind the wallet.
+| File | Responsibility |
+| --- | --- |
+| `useWalletBalances.ts` | Retrieves and formats external and internal balances for QPAY, CRDT, and tUSDT8. |
+| `useWalletOperations.ts` | Handles deposits and withdrawals for native QPAY and ERC-20 tokens, including required approvals. |
+| `useTokenTransfer.ts` | Handles multi-asset peer-to-peer transfers, registration checks, internal balance validation, and transaction confirmation. |
+| `useTransactionHistory.ts` | Connects the wallet interface to the transaction history service and provides activity data. |
+
++ useWalletBalances.ts
+
+Retrieves:
+- External CRDT balance.
+- Internal CRDT balance.
+- Internal QPAY balance.
+- External tUSDT8 balance.
+- Internal tUSDT8 balance.
+
++ useWalletOperations.ts
+
+Handles:
+- Native QPAY deposits and withdrawals.
+- CRDT deposits and withdrawals.
+- tUSDT8 deposits and withdrawals.
+- ERC-20 approval when required before depositing tokens.
+
++ useTokenTransfer.ts
+
+Handles:
+- Recipient address validation.
+- Sender and recipient QPay registration checks.
+- Selected asset identification.
+- Internal balance verification.
+- Native QPAY transfers.
+- CRDT and tUSDT8 transfers through transferToken.
+- Transaction confirmation and success/error messages.
+
++ useTransactionHistory.ts
+
+Retrieves transaction history through the wallet history service and makes the results available to the activity components.
+
+
+* Services – Supporting logic
+
+> Location: src/services/
+
+| File | Responsibility |
+| --- | --- |
+| `walletValidation.ts` | Validates the connected wallet and network before blockchain operations. |
+| `walletErrors.ts` | Converts blockchain and wallet errors into understandable messages. |
+| `walletHistory.ts` | Reads UserAccount transaction events, identifies assets, formats metadata, and retrieves block timestamps. |
+
+
++ walletHistory.ts
+
+This service reconstructs wallet activity from smart-contract events.
+
+Native events:
+- Deposited
+- Withdrawn
+- Transferred
+ERC-20 events:
+- TokenDeposited
+- TokenWithdrawn
+- TokenTransferred
+It identifies incoming and outgoing transactions, determines the corresponding token and decimals, retrieves timestamps and sorts transactions by date.
+
+* Types and constants
+
+> src/types/wallet.types.ts
+
+Contains shared TypeScript definitions, including:
+- WalletAsset
+- Operation
+- TransactionType
+- AccountTransaction
+- WalletBalances
+These definitions ensure that components, hooks and services use consistent data structures.
+
+> src/constants/Contracts.ts
+
+Contains contract-related constants or definitions used by the application.
+
+> src/constants/walletConstants.ts
+
+Contains wallet-specific configuration, such as transaction limits, formatting values or other wallet settings.
+
+* Styling and utilities
+
+> src/Styles/
+
+Contains CSS files for the application interface, including:
+- WalletSuccess.css
+- ActivityModal.css
+- Qpay.css
+- QpayNav.css
+- QpayFooter.css
+- About.css
+- Features.css
+- Security.css
+
+> src/utils/
+
+File	Responsibility
+formatBalance.ts	Balance formatting utilities.
+WalletModal.tsx	Reusable wallet modal or wallet connection interface.
+
+* Blockchain integration – Aevum
+
+>Location: src/lib/aevum/
+
+This layer communicates with the deployed smart contracts.
+
+| File | Responsibility |
+| --- | --- |
+| `chain.ts` | Network configuration, including Aevum Testnet and chain ID. |
+| `contracts.ts` | Contract addresses, ERC-20 ABI, and token constants. |
+| `userAccount.ts` | UserAccount interactions: registration, internal balances, deposits, withdrawals, and native transfers. |
+| `creditToken.ts` | CRDT contract interactions, token balance, decimals, and approvals. |
+| `tusd.ts` | tUSDT8 balance retrieval and related token functionality. |
+| `eip3009.ts` | EIP-3009 authorization and transfer functionality. |
+| `anvil.ts` | Anvil-related blockchain configuration or utilities. |
+| `index.ts` | Shared exports from the Aevum integration layer. |
+| `logs.ts` | Blockchain log-related utilities. |
+| `Mailer.ts` | Mailer integration. |
+
 ### Architecture Overview
 
 ```mermaid
 flowchart TD
     A[User] --> B[QPay React Application]
+
     B --> C[Wallet Layer]
     C --> D[MetaMask]
     C --> E[In-App Wallet]
-    D --> F[viem Blockchain Integration]
-    E --> F
-    F --> G[QDay Aevum Testnet]
-    G --> H[UserAccount Contract]
-    G --> I[CreditToken Contract]
-    G --> J[tUSD8 Stablecoin]
-    H --> K[Account Management]
-    I --> L[Token Operations]
-    J --> M[Stablecoin Payments]
-```
 
+    B --> F[React Hooks]
+    F --> G[Wallet Balances]
+    F --> H[Deposit and Withdrawal]
+    F --> I[Token Transfers]
+    F --> J[Transaction History]
+
+    D --> K[viem Blockchain Integration]
+    E --> K
+    G --> K
+    H --> K
+    I --> K
+    J --> L[Blockchain Event Retrieval]
+    L --> K
+
+    K --> M[QDay Aevum Testnet]
+
+    M --> N[UserAccount Contract]
+    M --> O[CreditToken Contract]
+    M --> P[tUSD8 Stablecoin]
+
+    N --> Q[Account Management]
+    O --> R[CRDT Token Operations]
+    P --> S[Stablecoin Payments]
+```
 ---
+
+### Example: CRDT transfer workflow
+
+1. TransferModal.tsx collects the recipient, amount and CRDT selection.
+2. WalletSuccess.tsx passes the selected asset to useTokenTransfer.ts.
+3. useTokenTransfer.ts validates the recipient and QPay registration.
+4. It retrieves the sender's internal CRDT balance.
+5. It calls UserAccount.transferToken() with the recipient, CRDT contract address and parsed amount.
+6. The transaction is confirmed on Aevum Testnet.
+7. walletHistory.ts reads the emitted token transfer event.
+8. useWalletBalances.ts and useTransactionHistory.ts refresh the dashboard.
 
 ## 5. Smart Contracts
 
 QPay uses smart contracts deployed on the QDay Aevum Testnet.
+
+## Current deployments
+
+
+
+### `UserAccount.sol`
+The `UserAccount` contract provides the account management layer of QPay. Its responsibilities include:
+* Registering user addresses
+* Maintaining registration status
+* Managing account balances
+* Recording transaction-related information
+* Restricting protected operations according to account permissions
+
+* **Testnet deployment:** [View `UserAccount` on QDay Explorer](https://explorer-test.qday.info/address/0xB006D1FAad43d6e3E1c6715969b13d98A1b79Fc2)
+
+### `CreditToken.sol`
+`CreditToken` is an ERC-20 development token used within the QPay ecosystem. It provides token functionality and supports the project's account and payment infrastructure.
+
+* **Token:** CreditToken (`CRDT`)
+* **Testnet deployment:** [View `CreditToken` on QDay Explorer](https://explorer-test.qday.info/address/0x090219B24fcea5A67Ee9380c6F52Cb845cc70090)
+
+### `Mailer.sol`
+
+The `Mailer` contract provides mailing/messaging functionalities between registered users in the Qpay web3 decentralized app with verification through `UserAccount` Contract and takes `CreditToken - CRDT` as initiative to mail a message and receive it. 
+
+* **Testnet deployment:** [View `Mailer` on QDay Explorer](https://explorer-test.qday.info/address/0x0D963dA13dFa88F4Bf49b991c676c68F2EA7DBA1)
+
+## Previous deployments
 
 ### `UserAccount.sol`
 The `UserAccount` contract provides the account management layer of QPay. Its responsibilities include:
@@ -115,13 +360,17 @@ The `UserAccount` contract provides the account management layer of QPay. Its re
 * **Token:** CreditToken (`CRDT`)
 * **Testnet deployment:** [View `CreditToken` on QDay Explorer](https://explorer-test.qday.info/address/0xa052d0744F093ff0175177C9370f806308d825c9)
 
+## Supported Tokens
+
 ### `tUSD8`
 `tUSD8` is the stablecoin used for the Aevum Builder Challenge. It is deployed on the QDay Aevum Testnet and supports EIP-3009 authorization-based transfers. QPay explores this functionality as a foundation for sponsored and programmable payments.
 
 * **Contract Address:** [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483)
 
----
+* **TQDAY:** [Qday network base token]
 
+---
+> ( All contracts are deployed and verified ) 
 ## 6. Network Configuration
 
 | Property | Value |
@@ -146,7 +395,7 @@ The `UserAccount` contract provides the account management layer of QPay. Its re
 | **Blockchain Interaction** | `viem` |
 | **Wallet Integration** | MetaMask, In-App Wallet |
 | **Smart Contracts** | Solidity |
-| **Contract Framework** | Hardhat |
+| **Contract Framework** | Foundry / Hardhat |
 | **Contract Libraries** | OpenZeppelin |
 | **Blockchain** | QDay Aevum Testnet |
 
@@ -173,15 +422,6 @@ The `UserAccount` contract provides the account management layer of QPay. Its re
    npm install
    ```
 
-3. **Environment configuration:**
-   Create a `.env.local` file in the root directory based on the project's environment example:
-   ```env
-   VITE_CREDIT_TOKEN_ADDRESS=
-   VITE_DEPLOY_BLOCK=
-   VITE_WC_PROJECT_ID=
-   VITE_RELAYER_URL=
-   ```
-   Populate the variables required by the features you enable.
 
 ### Run the Application
 
@@ -275,7 +515,7 @@ Beyond human-to-human style transfers, QPay aims to serve as a programmable paym
 
 - **Aevum Starter Kit** — [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit) (MIT, © 2026 PQA Labs)
 - **QDay Network** — [qday.io](https://qday.io)
-- **any third-party soruces or technology that was used in the development of Qpay and integration with Qday network**
+- **any third-party sources or technology that was used in the development of Qpay and integration with Qday network**
 
 
 ## License
@@ -292,12 +532,8 @@ Any unauthorized use, reproduction, modification, or distribution by others is s
   <em>Built for the Aevum Builder Challenge #1 — powered by QDay.</em>
 </p>
 
-## Note
 
-This project and repository are actively maintained and regularly updated.
+> This project and repository are actively maintained and regularly updated.
 
-
-Released under the **MIT License** — © 2026 QPay Contributors.  
-See the repository's `LICENSE` file for full terms.
 
 

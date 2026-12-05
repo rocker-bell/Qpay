@@ -222,14 +222,14 @@
 }
 
 .balance-symbol {
-  width: 65px;
-  height: 65px;
+  width: 75px;
+  height: 75px;
   display: grid;
   place-items: center;
   border-radius: 18px;
   background: rgba(243,201,79,.13);
   color: #f3c94f;
-  font-size: 35px;
+  font-size: 20px;
   font-weight: 800;
 }
 
@@ -531,4 +531,975 @@
     height: 48px;
     font-size: 13px;
   }
+}
+
+
+/* =====================================================
+   QPAY — PREMIUM FINANCE DASHBOARD
+   Vesper-inspired visual direction
+   CSS-only enhancement
+===================================================== */
+
+:root {
+  --qpay-bg: #080b12;
+  --qpay-surface: #101725;
+  --qpay-surface-2: #141e30;
+  --qpay-border: rgba(255,255,255,.075);
+  --qpay-gold: #f3c94f;
+  --qpay-green: #69dba3;
+  --qpay-blue: #6c98ff;
+  --qpay-text: #f5f6fa;
+  --qpay-muted: #8993a6;
+}
+
+/* GLOBAL */
+
+.success-page {
+  min-height: 100vh;
+  padding: 0 clamp(20px, 7vw, 110px);
+  color: var(--qpay-text);
+  background-color: var(--qpay-bg);
+
+  background-image:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(35,75,145,.10),
+      transparent 40%
+    ),
+    linear-gradient(
+      rgba(65,104,172,.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(65,104,172,.035) 1px,
+      transparent 1px
+    );
+
+  background-size: auto, 54px 54px, 54px 54px;
+}
+
+/* HEADER */
+
+.success-header {
+  height: 76px;
+  position: relative;
+  border-bottom: 1px solid var(--qpay-border);
+}
+
+.success-header-right {
+  gap: 16px;
+}
+
+.connected-status {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.connected-status span {
+  box-shadow: 0 0 12px rgba(105,219,163,.7);
+}
+
+.disconnect-btn {
+  padding: 10px 17px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--qpay-border);
+  border-radius: 9px;
+  transition: .25s ease;
+}
+
+.disconnect-btn:hover {
+  border-color: rgba(243,201,79,.45);
+  background: rgba(243,201,79,.07);
+  color: var(--qpay-gold);
+}
+
+/* WELCOME */
+
+.success-welcome {
+  padding: 55px 0 32px;
+}
+
+.success-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.success-welcome h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 750;
+  letter-spacing: -2.5px;
+}
+
+.success-welcome h1 span {
+  color: var(--qpay-gold);
+}
+
+.success-welcome p {
+  font-size: 13px;
+  color: var(--qpay-muted);
+}
+
+/* ACCOUNT */
+
+.account-card {
+  position: relative;
+  padding: 25px 28px;
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(243,201,79,.075),
+      transparent 35%
+    ),
+    linear-gradient(145deg,#151f32,#0e1522);
+
+  border: 1px solid var(--qpay-border);
+  transition: border-color .3s ease;
+}
+
+.account-card:hover {
+  border-color: rgba(243,201,79,.25);
+}
+
+.account-card-top {
+  font-size: 9px;
+}
+
+.account-network {
+  color: var(--qpay-gold);
+}
+
+.account-address {
+  margin: 25px 0;
+}
+
+.account-address span {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+
+.account-address button {
+  border-radius: 8px;
+  padding: 9px 15px;
+  transition: .2s ease;
+}
+
+.account-address button:hover {
+  background: rgba(243,201,79,.2);
+}
+
+.account-divider {
+  background: var(--qpay-border);
+}
+
+.account-card-bottom strong {
+  font-size: 12px;
+}
+
+/* SECTION HEADINGS */
+
+.success-balance,
+.success-operations,
+.success-activity {
+  margin-top: 48px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--qpay-muted);
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.mock-label {
+  background: rgba(243,201,79,.09);
+  color: var(--qpay-gold);
+  border: 1px solid rgba(243,201,79,.12);
+}
+
+/* BALANCE CARDS */
+
+.balance-panel {
+  min-height: 145px;
+  padding: 25px;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(29,47,76,.9),
+      rgba(15,23,37,.98)
+    );
+
+  border: 1px solid rgba(255,255,255,.065);
+  border-radius: 15px;
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+.balance-panel::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -55px;
+  top: -65px;
+  border-radius: 50%;
+  background: rgba(243,201,79,.055);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+.balance-panel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(243,201,79,.25);
+}
+
+.balance-panel span {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  color: #a3afc4;
+}
+
+.balance-panel h2 {
+  margin-top: 15px;
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.balance-panel h2 small {
+  font-size: 13px;
+  color: var(--qpay-gold);
+  font-weight: 700;
+}
+
+.balance-panel p {
+  font-size: 10px;
+  color: var(--qpay-muted);
+}
+
+.balance-symbol {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+
+  background: rgba(243,201,79,.10);
+  border: 1px solid rgba(243,201,79,.10);
+
+  color: var(--qpay-gold);
+  font-size: 18px;
+
+  transition: transform .3s ease;
+}
+
+.balance-panel:hover .balance-symbol {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* QUICK ACTIONS */
+
+.operation-grid {
+  gap: 15px;
+}
+
+.operation-card {
+  min-height: 155px;
+  padding: 23px;
+
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #141d2d,
+    #0e1522
+  );
+
+  border: 1px solid var(--qpay-border);
+  border-radius: 15px;
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+.operation-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -45px;
+  bottom: -55px;
+  border-radius: 50%;
+  background: rgba(243,201,79,.045);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.operation-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(243,201,79,.35);
+  background: #172338;
+}
+
+.operation-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.operation-card strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.operation-card small {
+  font-size: 10px;
+  color: var(--qpay-muted);
+  line-height: 1.5;
+}
+
+/* TRANSACTION HISTORY */
+
+.activity-list {
+  padding: 8px 20px;
+
+  background: linear-gradient(
+    145deg,
+    #121b2a,
+    #0d1420
+  );
+
+  border: 1px solid var(--qpay-border);
+  border-radius: 15px;
+}
+
+.activity-item {
+  min-height: 82px;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  transition: background .2s ease;
+}
+
+.activity-item:hover {
+  background: rgba(255,255,255,.025);
+}
+
+.activity-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+.activity-info strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.activity-info small {
+  font-size: 10px;
+}
+
+.activity-positive,
+.activity-negative {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.success-footer {
+  padding: 30px 0;
+  margin-top: 45px;
+  border-top: 1px solid var(--qpay-border);
+  font-size: 10px;
+}
+
+/* BUTTON TRANSITIONS */
+
+.success-page button {
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+/* MODALS — PRESERVE EXISTING FUNCTIONALITY */
+
+.wallet-modal input[type="text"],
+.wallet-modal input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--qpay-surface);
+  color: white;
+  border: 1px solid var(--qpay-border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.wallet-modal input:focus {
+  border-color: var(--qpay-gold);
+  box-shadow: 0 0 0 3px rgba(243,201,79,.09);
+}
+
+.wallet-modal input::placeholder {
+  color: #667187;
+}
+
+.wallet-modal input:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.wallet-modal a {
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .success-page {
+    padding: 0 5%;
+  }
+
+  .balance-panel {
+    min-height: 130px;
+  }
+}
+
+@media (max-width: 650px) {
+  .success-page {
+    padding: 0 18px;
+  }
+
+  .success-header {
+    height: 70px;
+  }
+
+  .success-welcome {
+    padding: 42px 0 28px;
+  }
+
+  .success-welcome h1 {
+    font-size: 36px;
+  }
+
+  .account-card {
+    padding: 20px;
+  }
+
+  .account-address span {
+    font-size: 10px;
+  }
+
+  .account-card-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .balance-panel {
+    min-height: 125px;
+    padding: 20px;
+  }
+
+  .balance-panel h2 {
+    font-size: 29px;
+  }
+
+  .balance-symbol {
+    width: 45px;
+    height: 45px;
+  }
+
+  .operation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .operation-card {
+    min-height: 110px;
+  }
+
+  .activity-list {
+    padding: 5px 12px;
+  }
+
+  .activity-item {
+    min-height: 75px;
+  }
+
+  .success-footer {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-page *,
+  .success-page *::before,
+  .success-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+
+/* =====================================================
+   QPAY PORTFOLIO — VESPER INSPIRED ASSET LAYOUT
+===================================================== */
+
+.balance-section-heading {
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+.balance-section-heading h2 {
+  font-size: 22px;
+  letter-spacing: -.7px;
+}
+
+.balance-section-heading p {
+  color: var(--qpay-muted);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+/* REFRESH BUTTON */
+
+.balance-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  color: #f5f6fa;
+  background: #141e30;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 9px;
+
+  font-size: 11px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.balance-refresh-btn:hover:not(:disabled) {
+  border-color: rgba(243,201,79,.4);
+  color: var(--qpay-gold);
+}
+
+.balance-refresh-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.refresh-spinning {
+  display: inline-block;
+  animation: qpayRefresh .8s linear infinite;
+}
+
+@keyframes qpayRefresh {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* PORTFOLIO OVERVIEW */
+
+.balance-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 23px 26px;
+  margin-bottom: 17px;
+
+  background:
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(243,201,79,.08),
+      transparent 35%
+    ),
+    linear-gradient(120deg,#17253c,#101725);
+
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 15px;
+}
+
+.balance-overview-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.balance-overview-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+  background: rgba(243,201,79,.13);
+  color: var(--qpay-gold);
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.balance-overview-info div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.balance-overview-info span {
+  color: var(--qpay-muted);
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.balance-overview-info strong {
+  font-size: 14px;
+}
+
+.balance-overview-info small {
+  color: var(--qpay-muted);
+  font-size: 10px;
+}
+
+.balance-overview-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #69dba3;
+  font-size: 10px;
+}
+
+.balance-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69dba3;
+  box-shadow: 0 0 10px rgba(105,219,163,.65);
+}
+
+/* ASSET GRID */
+
+.balance-assets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* INDIVIDUAL ASSET CARD */
+
+.balance-asset-card {
+  position: relative;
+  min-width: 0;
+  min-height: 174px;
+
+  padding: 21px 23px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #172338,
+    #101725
+  );
+
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 14px;
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.balance-asset-card::before {
+  content: "";
+  position: absolute;
+
+  width: 130px;
+  height: 130px;
+
+  right: -65px;
+  top: -65px;
+
+  border-radius: 50%;
+  background: rgba(243,201,79,.055);
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+.balance-asset-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243,201,79,.28);
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+/* ASSET TOP */
+
+.balance-asset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.balance-asset-icon {
+  width: 37px;
+  height: 37px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.balance-asset-icon.gold {
+  background: rgba(243,201,79,.12);
+  color: #f3c94f;
+}
+
+.balance-asset-icon.primary {
+  background: rgba(108,152,255,.14);
+  color: #83a7ff;
+}
+
+.balance-asset-icon.green {
+  background: rgba(105,219,163,.12);
+  color: #69dba3;
+}
+
+.balance-asset-location {
+  color: #8794ab;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+/* ASSET DETAILS */
+
+.balance-asset-details {
+  margin-top: 19px;
+}
+
+.balance-asset-name {
+  color: #a4b0c4;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.balance-asset-details h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 7px;
+
+  color: #f5f6fa;
+  font-size: clamp(23px, 2.5vw, 31px);
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  overflow-wrap: anywhere;
+}
+
+.balance-asset-details h3 small {
+  color: var(--qpay-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.balance-asset-details p {
+  margin-top: 7px;
+
+  color: #8993a6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ASSET BOTTOM */
+
+.balance-asset-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 17px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255,255,255,.065);
+}
+
+.balance-asset-bottom > span:first-child {
+  color: #738199;
+  font-size: 9px;
+}
+
+.balance-asset-arrow {
+  color: #f3c94f;
+  font-size: 12px;
+  opacity: .7;
+  transition: transform .2s ease;
+}
+
+.balance-asset-card:hover .balance-asset-arrow {
+  transform: translate(3px,-3px);
+  opacity: 1;
+}
+
+/* BALANCE FOOTNOTE */
+
+.balance-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 17px;
+
+  color: #758198;
+  font-size: 10px;
+}
+
+.balance-disclaimer span {
+  color: var(--qpay-gold);
+}
+
+/* ERROR */
+
+.wallet-error {
+  margin-bottom: 15px;
+  padding: 13px 16px;
+
+  background: rgba(255,80,80,.08);
+  border: 1px solid rgba(255,80,80,.2);
+  border-radius: 9px;
+
+  color: #ff8c8c;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .balance-assets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-asset-card {
+    min-height: 160px;
+  }
+
+  .balance-overview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .balance-section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .balance-refresh-btn {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .balance-overview {
+    padding: 18px;
+  }
+
+  .balance-asset-card {
+    padding: 19px;
+  }
+}
+
+
+/* ==========================================
+   QPAY ASSET SELECT
+========================================== */
+
+#wallet-asset {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 42px 0 16px;
+
+  color: #f6f7fb;
+  background-color: #111c30;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  outline: none;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f3c94f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+#wallet-asset:hover {
+  border-color: rgba(243, 201, 79, 0.45);
+  background-color: #152139;
+}
+
+#wallet-asset:focus {
+  border-color: #f3c94f;
+  box-shadow: 0 0 0 3px rgba(243, 201, 79, 0.10);
+}
+
+#wallet-asset:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#wallet-asset option {
+  color: #f6f7fb;
+  background-color: #111c30;
+  padding: 12px;
 }

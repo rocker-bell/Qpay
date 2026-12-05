@@ -1065,3 +1065,687 @@ body {
     min-height: auto;
   }
 }
+
+
+
+/* =====================================
+   QPAY ANIMATED TRANSACTION PREVIEW
+===================================== */
+
+.hero-visual {
+  min-height: 430px;
+  perspective: 1000px;
+}
+
+.transaction-preview {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  padding: 25px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #141e32, #090f1d);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 90px rgba(0,0,0,.45);
+  animation: walletFloat 6s ease-in-out infinite;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8993a6;
+}
+
+.preview-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #69dba3;
+}
+
+.live-indicator i,
+.footer-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69dba3;
+  box-shadow: 0 0 10px #69dba3;
+  animation: livePulse 1.5s infinite;
+}
+
+.preview-balance {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.preview-balance > span:first-child {
+  color: #8993a6;
+  font-size: 11px;
+}
+
+.preview-balance > div {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.preview-balance > div strong {
+  font-size: 39px;
+  letter-spacing: -2px;
+}
+
+.preview-balance > div small {
+  color: #8993a6;
+  font-size: 20px;
+}
+
+.balance-change {
+  color: #69dba3;
+  font-size: 10px;
+}
+
+.balance-change i {
+  font-style: normal;
+  margin-right: 4px;
+}
+
+.preview-divider {
+  height: 1px;
+  background: rgba(255,255,255,.09);
+  margin: 24px 0;
+}
+
+.preview-transactions-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.preview-transactions-heading span {
+  color: #f3c94f;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.animated-transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-transaction {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  opacity: .45;
+  transform: translateX(8px);
+  animation: transactionAppear 9s ease-in-out infinite;
+}
+
+.preview-transaction.deposit {
+  animation-delay: 0s;
+}
+
+.preview-transaction.send {
+  animation-delay: 3s;
+}
+
+.preview-transaction.withdraw {
+  animation-delay: 6s;
+}
+
+.preview-transaction-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.deposit-icon {
+  color: #69dba3;
+  background: rgba(105,219,163,.12);
+}
+
+.send-icon {
+  color: #f3c94f;
+  background: rgba(243,201,79,.12);
+}
+
+.withdraw-icon {
+  color: #78a0ff;
+  background: rgba(40,103,255,.15);
+}
+
+.preview-transaction-info,
+.preview-transaction-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preview-transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-transaction-info strong,
+.preview-transaction-amount strong {
+  font-size: 11px;
+}
+
+.preview-transaction-info small,
+.preview-transaction-amount small {
+  font-size: 9px;
+  color: #8993a6;
+}
+
+.preview-transaction-amount {
+  text-align: right;
+}
+
+.preview-transaction-amount strong {
+  color: #69dba3;
+}
+
+.preview-transaction.send .preview-transaction-amount strong,
+.preview-transaction.withdraw .preview-transaction-amount strong {
+  color: #f3c94f;
+}
+
+.preview-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 18px;
+  margin-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #8993a6;
+  font-size: 9px;
+}
+
+.floating-confirmation {
+  position: absolute;
+  z-index: 3;
+  bottom: 15px;
+  right: -35px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  background: #17243a;
+  border: 1px solid rgba(105,219,163,.2);
+  border-radius: 10px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
+  font-size: 10px;
+  animation: confirmationFloat 4s ease-in-out infinite;
+}
+
+.floating-confirmation span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: #69dba3;
+  background: rgba(105,219,163,.15);
+}
+
+/* TRANSACTION ANIMATION */
+
+@keyframes transactionAppear {
+  0%, 5% {
+    opacity: .35;
+    transform: translateX(8px);
+    background: transparent;
+    border-color: transparent;
+  }
+
+  12%, 27% {
+    opacity: 1;
+    transform: translateX(0);
+    background: rgba(255,255,255,.045);
+    border-color: rgba(243,201,79,.15);
+  }
+
+  35%, 100% {
+    opacity: .45;
+    transform: translateX(0);
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+@keyframes walletFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes confirmationFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .35;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .hero-visual {
+    min-height: 430px;
+  }
+
+  .transaction-preview {
+    max-width: 390px;
+  }
+
+  .floating-confirmation {
+    right: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-visual {
+    min-height: 410px;
+  }
+
+  .transaction-preview {
+    padding: 20px;
+  }
+
+  .floating-confirmation {
+    bottom: 0;
+    right: 0;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .transaction-preview,
+  .preview-transaction,
+  .floating-confirmation,
+  .live-indicator i,
+  .footer-pulse {
+    animation: none !important;
+  }
+
+  .preview-transaction {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+
+/* =========================================
+   QPAY HERO - ANIMATED TRANSACTION PREVIEW
+   Additive styles: preserve existing layout
+========================================= */
+
+.transaction-preview {
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.preview-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8993a6;
+}
+
+.preview-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #69dba3;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.live-indicator i,
+.footer-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69dba3;
+  box-shadow: 0 0 10px #69dba3;
+  animation: qpayLivePulse 1.5s infinite;
+}
+
+/* Balance */
+
+.preview-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.preview-balance > span:first-child {
+  color: #8993a6;
+  font-size: 11px;
+}
+
+.preview-balance > div {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.preview-balance > div strong {
+  font-size: 39px;
+  letter-spacing: -2px;
+}
+
+.preview-balance > div small {
+  color: #8993a6;
+  font-size: 20px;
+}
+
+.balance-change {
+  color: #69dba3;
+  font-size: 10px;
+}
+
+/* Divider */
+
+.preview-divider {
+  height: 1px;
+  background: rgba(255,255,255,.09);
+  margin: 24px 0;
+}
+
+/* Transaction heading */
+
+.preview-transactions-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.preview-transactions-heading span {
+  color: #f3c94f;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* Transaction rows */
+
+.animated-transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-transaction {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  opacity: .45;
+  transform: translateX(8px);
+
+  animation: qpayTransaction 9s ease-in-out infinite;
+}
+
+.preview-transaction.deposit {
+  animation-delay: 0s;
+}
+
+.preview-transaction.send {
+  animation-delay: 3s;
+}
+
+.preview-transaction.withdraw {
+  animation-delay: 6s;
+}
+
+.preview-transaction-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.deposit-icon {
+  color: #69dba3;
+  background: rgba(105,219,163,.12);
+}
+
+.send-icon {
+  color: #f3c94f;
+  background: rgba(243,201,79,.12);
+}
+
+.withdraw-icon {
+  color: #78a0ff;
+  background: rgba(40,103,255,.15);
+}
+
+/* Transaction information */
+
+.preview-transaction-info,
+.preview-transaction-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preview-transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-transaction-info strong,
+.preview-transaction-amount strong {
+  font-size: 11px;
+}
+
+.preview-transaction-info small,
+.preview-transaction-amount small {
+  font-size: 9px;
+  color: #8993a6;
+}
+
+.preview-transaction-amount {
+  text-align: right;
+}
+
+.preview-transaction-amount strong {
+  color: #69dba3;
+}
+
+.preview-transaction.send .preview-transaction-amount strong,
+.preview-transaction.withdraw .preview-transaction-amount strong {
+  color: #f3c94f;
+}
+
+/* Dashboard footer */
+
+.preview-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding-top: 18px;
+  margin-top: 13px;
+
+  border-top: 1px solid rgba(255,255,255,.08);
+
+  color: #8993a6;
+  font-size: 9px;
+}
+
+/* Floating confirmation */
+
+.floating-confirmation {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 15px;
+  right: -35px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 13px 16px;
+
+  background: #17243a;
+  border: 1px solid rgba(105,219,163,.2);
+  border-radius: 10px;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
+
+  font-size: 10px;
+
+  animation: qpayConfirmationFloat 4s ease-in-out infinite;
+}
+
+.floating-confirmation span {
+  display: grid;
+  place-items: center;
+
+  width: 19px;
+  height: 19px;
+
+  border-radius: 50%;
+
+  color: #69dba3;
+  background: rgba(105,219,163,.15);
+}
+
+/* Animations */
+
+@keyframes qpayTransaction {
+  0%, 5% {
+    opacity: .35;
+    transform: translateX(8px);
+    background: transparent;
+    border-color: transparent;
+  }
+
+  12%, 27% {
+    opacity: 1;
+    transform: translateX(0);
+    background: rgba(255,255,255,.045);
+    border-color: rgba(243,201,79,.15);
+  }
+
+  35%, 100% {
+    opacity: .45;
+    transform: translateX(0);
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+@keyframes qpayConfirmationFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes qpayLivePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .35;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-transaction,
+  .floating-confirmation,
+  .live-indicator i,
+  .footer-pulse {
+    animation: none !important;
+  }
+
+  .preview-transaction {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 500px) {
+  .floating-confirmation {
+    right: 0;
+  }
+}
