@@ -515,7 +515,7 @@ Beyond human-to-human style transfers, QPay aims to serve as a programmable paym
 
 - **Aevum Starter Kit** — [github.com/qday-io/aevum-starter-kit](https://github.com/qday-io/aevum-starter-kit) (MIT, © 2026 PQA Labs)
 - **QDay Network** — [qday.io](https://qday.io)
-- **any third-party soruces or technology that was used in the development of Qpay and integration with Qday network**
+- **any third-party sources or technology that was used in the development of Qpay and integration with Qday network**
 
 
 ## License
