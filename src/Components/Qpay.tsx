@@ -11,6 +11,7 @@ import Features from "./Features";
 import About from "./About";
 import Security from "./Security";
 import Contact from "./ContactUs";
+import ContactRequestTracker from "./ContactRequestTracker";
 
 import WalletModal, {
   type ModalMode,
@@ -89,10 +90,15 @@ const Qpay: React.FC = () => {
 
         {page === "contact" && <Contact />}
 
+        {page === "track" && <ContactRequestTracker/>}
+
       </div>
 
       {/* FOOTER */}
-      <QpayFooter onContact={() => setPage("contact")} />
+      <QpayFooter
+  onContact={() => setPage("contact")}
+  onTrackRequest={() => setPage("track")}
+/>
 
       {/* WALLET MODAL */}
       {modal && (

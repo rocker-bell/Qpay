@@ -2,7 +2,7 @@
 import React from "react";
 import "../Styles/QpayNav.css";
 
-export type Page = "home" | "features" | "about" | "security" | "contact";
+export type Page = "home" | "features" | "about" | "security" | "contact"  | "track";
 
 interface QpayNavProps {
   currentPage: Page;

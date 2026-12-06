@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import  supabase  from "../utils/supabase.ts"
 import "../Styles/Contact.css";
 
 const CONTACT_EMAIL = "YOUR_SUPPORT_EMAIL@example.com";
@@ -12,26 +13,65 @@ const Contact: React.FC = () => {
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [submittedRequestId, setSubmittedRequestId] = useState("");
+
+  const handleSubmit = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
 
-    const body = `
-Name: ${form.name}
-Email: ${form.email}
-Subject: ${form.subject}
+    setLoading(true);
+    setSubmitted(false);
+    setErrorMessage("");
 
-Message:
-${form.message}
-    `;
+    try {
+      const requestId = crypto.randomUUID();
 
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      form.subject
-    )}&body=${encodeURIComponent(body)}`;
+      const { error } = await supabase
+        .from("contact_messages")
+        .insert([
+          {
+            id: requestId,
+            name: form.name.trim(),
+            email: form.email.trim(),
+            subject: form.subject,
+            message: form.message.trim(),
+          },
+        ]);
 
-    window.location.href = mailto;
-    setSubmitted(true);
+      if (error) {
+          console.error("Contact submission error:", {
+            message: error.message,
+            details: error.details,
+            hint: error.hint,
+            code: error.code,
+          });
+
+          setErrorMessage(error.message);
+          return;
+        }
+
+      setSubmitted(true);
+      setSubmittedRequestId(requestId);
+
+      setForm({
+        name: "",
+        email: "",
+        subject: "General inquiry",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Unexpected contact error:", error);
+      setErrorMessage(
+        "An unexpected error occurred. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,7 +129,9 @@ ${form.message}
             <div>
               <small>BLOCKCHAIN SUPPORT</small>
               <h3>Transaction assistance</h3>
-              <p>Questions about deposits, withdrawals or transfers?</p>
+              <p>
+                Questions about deposits, withdrawals or transfers?
+              </p>
             </div>
           </div>
 
@@ -98,7 +140,9 @@ ${form.message}
             <div>
               <small>TECHNICAL SUPPORT</small>
               <h3>Need technical help?</h3>
-              <p>Report bugs or technical issues with the platform.</p>
+              <p>
+                Report bugs or technical issues with the platform.
+              </p>
             </div>
           </div>
 
@@ -121,7 +165,9 @@ ${form.message}
           <div className="contact-form-heading">
             <small>SEND US A MESSAGE</small>
             <h2>How can we help?</h2>
-            <p>Fill in the form below and tell us what's on your mind.</p>
+            <p>
+              Fill in the form below and tell us what's on your mind.
+            </p>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -133,6 +179,7 @@ ${form.message}
                   id="contact-name"
                   type="text"
                   placeholder="Your name"
+                  maxLength={100}
                   required
                   value={form.name}
                   onChange={(e) =>
@@ -147,6 +194,7 @@ ${form.message}
                   id="contact-email"
                   type="email"
                   placeholder="you@example.com"
+                  maxLength={255}
                   required
                   value={form.email}
                   onChange={(e) =>
@@ -181,6 +229,7 @@ ${form.message}
                 id="contact-message"
                 rows={6}
                 placeholder="Tell us how we can help..."
+                maxLength={5000}
                 required
                 value={form.message}
                 onChange={(e) =>
@@ -189,14 +238,51 @@ ${form.message}
               />
             </div>
 
-            <button className="contact-submit-btn" type="submit">
-              Send message <span>↗</span>
+            <button
+              className="contact-submit-btn"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? "Sending..." : "Send message"}
+              {!loading && <span>↗</span>}
             </button>
 
-            {submitted && (
+            {/* {submitted && (
               <p className="contact-submit-note">
-                Your email application should open with your message.
-                Please send it there to complete your request.
+                Your message has been sent successfully. Thank you
+                for contacting Qpay!
+              </p>
+            )} */}
+
+            {submitted && (
+            <div className="contact-submit-note">
+              <strong>Your request has been submitted successfully!</strong>
+              <p>Save this tracking ID to follow your request:</p>
+
+              <code>{submittedRequestId}</code>
+            </div>
+
+          )}
+            {/* <div className="contact-track-link">
+                    <p>Already submitted a request?</p>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                        window.dispatchEvent(
+                            new CustomEvent("qpay:navigate", {
+                            detail: "track",
+                            })
+                        );
+                        }}
+                    >
+                        Track your existing request ↗
+                    </button>
+                </div> */}
+
+            {errorMessage && (
+              <p className="contact-submit-note">
+                {errorMessage}
               </p>
             )}
 
