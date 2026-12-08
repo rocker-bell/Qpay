@@ -3,13 +3,15 @@ import type { EIP1193Provider } from "viem";
 
 import "../Styles/Qpay.css";
 
-import QpayNav from "./QpayNav";
+import QpayNav, { type Page } from "./QpayNav";
 import QpayHero from "./QpayHero";
 import QpayFooter from "./QpayFooter";
 
 import Features from "./Features";
 import About from "./About";
 import Security from "./Security";
+import Contact from "./ContactUs";
+import ContactRequestTracker from "./ContactRequestTracker";
 
 import WalletModal, {
   type ModalMode,
@@ -17,7 +19,7 @@ import WalletModal, {
 
 import WalletSuccess from "./WalletSuccess";
 
-type Page = "home" | "features" | "about" | "security";
+// type Page = "home" | "features" | "about" | "security" | "contact";
 
 const Qpay: React.FC = () => {
   const [page, setPage] = useState<Page>("home");
@@ -86,10 +88,17 @@ const Qpay: React.FC = () => {
 
         {page === "security" && <Security />}
 
+        {page === "contact" && <Contact />}
+
+        {page === "track" && <ContactRequestTracker/>}
+
       </div>
 
       {/* FOOTER */}
-      <QpayFooter />
+      <QpayFooter
+  onContact={() => setPage("contact")}
+  onTrackRequest={() => setPage("track")}
+/>
 
       {/* WALLET MODAL */}
       {modal && (

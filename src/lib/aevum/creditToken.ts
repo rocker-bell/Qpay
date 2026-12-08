@@ -1,4 +1,3 @@
-
 import {
   createPublicClient,
   createWalletClient,
@@ -18,7 +17,10 @@ import { aevumTestnet } from "./chain";
 // ==========================================
 
 export const USER_ACCOUNT_ADDRESS =
-  "0x07f9941C00Db33242023354559DD224CF677Db35" as Address;
+  "0xB006D1FAad43d6e3E1c6715969b13d98A1b79Fc2" as Address;
+
+export const CREDIT_TOKEN_ADDRESS =
+  "0x090219B24fcea5A67Ee9380c6F52Cb845cc70090" as Address;
 
 // ==========================================
 // USER ACCOUNT ABI
@@ -172,9 +174,27 @@ export async function getCreditTokenAddress(): Promise<Address> {
     functionName: "creditToken",
   });
 
+  if (
+    address.toLowerCase() !==
+    CREDIT_TOKEN_ADDRESS.toLowerCase()
+  ) {
+    throw new Error(
+      `Unexpected CreditToken address returned by UserAccount: ${address}`
+    );
+  }
+
+  const code = await publicClient.getCode({ address });
+
+  if (!code || code === "0x") {
+    throw new Error("CreditToken contract is not deployed at this address.");
+  }
+
   cachedTokenAddress = address;
   return address;
 }
+
+// Alias for existing or newer code.
+export const getTokenAddress = getCreditTokenAddress;
 
 // ==========================================
 // TOKEN INFORMATION
@@ -232,7 +252,9 @@ export async function getTokenOwner(): Promise<Address> {
   });
 }
 
-
+// ==========================================
+// TOKEN BALANCES
+// ==========================================
 
 export async function getCreditTokenBalance(
   userAddress: Address
@@ -247,7 +269,10 @@ export async function getCreditTokenBalance(
   });
 }
 
-// Human-readable balance
+// Alias for convenience.
+export const getTokenBalance = getCreditTokenBalance;
+
+// Human-readable balance.
 export async function getFormattedUserBalance(
   userAddress: Address
 ): Promise<string> {
@@ -297,14 +322,32 @@ async function getWalletClient(
     throw new Error("Please switch to Aevum Testnet.");
   }
 
+  const accounts = await client.getAddresses();
+
+  if (
+    !accounts.some(
+      (connected) =>
+        connected.toLowerCase() === account.toLowerCase()
+    )
+  ) {
+    throw new Error(
+      "The selected wallet account does not match the connected account."
+    );
+  }
+
   return client;
 }
+
+// ==========================================
+// TRANSACTION HANDLING
+// ==========================================
 
 async function submitTransaction(
   hash: Hash
 ): Promise<Hash> {
   const receipt = await publicClient.waitForTransactionReceipt({
     hash,
+    timeout: 120_000,
   });
 
   if (receipt.status !== "success") {
@@ -329,11 +372,16 @@ export async function approveTokens(
     getCreditTokenAddress(),
   ]);
 
+  if (amount < 0n) {
+    throw new Error("Invalid approval amount.");
+  }
+
   const hash = await client.writeContract({
     address,
     abi: creditTokenAbi,
     functionName: "approve",
     args: [spender, amount],
+    account,
   });
 
   return submitTransaction(hash);
@@ -350,11 +398,20 @@ export async function transferTokens(
     getCreditTokenAddress(),
   ]);
 
+  if (recipient === "0x0000000000000000000000000000000000000000") {
+    throw new Error("Invalid recipient address.");
+  }
+
+  if (amount <= 0n) {
+    throw new Error("Transfer amount must be greater than zero.");
+  }
+
   const hash = await client.writeContract({
     address,
     abi: creditTokenAbi,
     functionName: "transfer",
     args: [recipient, amount],
+    account,
   });
 
   return submitTransaction(hash);
@@ -372,11 +429,16 @@ export async function transferTokensFrom(
     getCreditTokenAddress(),
   ]);
 
+  if (amount <= 0n) {
+    throw new Error("Transfer amount must be greater than zero.");
+  }
+
   const hash = await client.writeContract({
     address,
     abi: creditTokenAbi,
     functionName: "transferFrom",
     args: [sender, recipient, amount],
+    account,
   });
 
   return submitTransaction(hash);
@@ -393,11 +455,16 @@ export async function mintTokens(
     getCreditTokenAddress(),
   ]);
 
+  if (amount <= 0n) {
+    throw new Error("Mint amount must be greater than zero.");
+  }
+
   const hash = await client.writeContract({
     address,
     abi: creditTokenAbi,
     functionName: "mint",
     args: [recipient, amount],
+    account,
   });
 
   return submitTransaction(hash);
@@ -413,11 +480,16 @@ export async function transferTokenOwnership(
     getCreditTokenAddress(),
   ]);
 
+  if (newOwner === "0x0000000000000000000000000000000000000000") {
+    throw new Error("Invalid new owner address.");
+  }
+
   const hash = await client.writeContract({
     address,
     abi: creditTokenAbi,
     functionName: "transferOwnership",
     args: [newOwner],
+    account,
   });
 
   return submitTransaction(hash);
@@ -436,6 +508,7 @@ export async function renounceTokenOwnership(
     address,
     abi: creditTokenAbi,
     functionName: "renounceOwnership",
+    account,
   });
 
   return submitTransaction(hash);
@@ -449,12 +522,18 @@ export async function parseTokenAmount(
   amount: string
 ): Promise<bigint> {
   const decimals = await getTokenDecimals();
-  return parseUnits(amount, decimals);
+
+  if (!/^\d+(\.\d+)?$/.test(amount.trim())) {
+    throw new Error("Invalid token amount.");
+  }
+
+  return parseUnits(amount.trim(), decimals);
 }
 
 export async function formatTokenAmount(
   amount: bigint
 ): Promise<string> {
   const decimals = await getTokenDecimals();
+
   return formatUnits(amount, decimals);
 }

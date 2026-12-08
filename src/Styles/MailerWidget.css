@@ -1,0 +1,963 @@
+
+/* ==========================================
+   QPAY MAILER - FLOATING MESSAGE BUTTON
+========================================== */
+
+.mailer-floating-button {
+  position: fixed;
+  top: 105px;
+  right: 28px;
+  z-index: 900;
+
+  width: 55px;
+  height: 55px;
+
+  display: grid;
+  place-items: center;
+
+  color: #080b12;
+  background: #f3c94f;
+
+  border: 1px solid rgba(243, 201, 79, .5);
+  border-radius: 17px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    box-shadow .2s ease;
+}
+
+.mailer-floating-button:hover {
+  transform: translateY(-3px);
+  background: #ffda68;
+  box-shadow: 0 10px 35px rgba(243, 201, 79, .2);
+}
+
+.mailer-floating-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.mailer-message-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+  background: #ed5d65;
+
+  border: 2px solid #080b12;
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   MAILER OVERLAY
+========================================== */
+
+.mailer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(2, 5, 12, .78);
+  backdrop-filter: blur(8px);
+
+  animation: mailerFadeIn .2s ease;
+}
+
+@keyframes mailerFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   MAILER WINDOW
+========================================== */
+
+.mailer-window {
+  width: min(100%, 1000px);
+  height: min(720px, 88vh);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  color: #f5f6fa;
+  background: #0e1522;
+
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 17px;
+
+  box-shadow: 0 25px 100px rgba(0, 0, 0, .55);
+
+  animation: mailerWindowIn .25s ease;
+}
+
+@keyframes mailerWindowIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.mailer-header {
+  min-height: 78px;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #111b2b;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.mailer-header-label {
+  color: #f3c94f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.mailer-header h2 {
+  margin-top: 5px;
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.mailer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mailer-refresh-button,
+.mailer-close-button {
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  place-items: center;
+
+  color: #aab5c7;
+  background: #19253a;
+
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 9px;
+
+  cursor: pointer;
+}
+
+.mailer-refresh-button {
+  font-size: 21px;
+}
+
+.mailer-close-button {
+  font-size: 23px;
+}
+
+.mailer-refresh-button:hover,
+.mailer-close-button:hover {
+  color: #f3c94f;
+  border-color: rgba(243, 201, 79, .35);
+}
+
+.mailer-refresh-button:disabled,
+.mailer-close-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.mailer-body {
+  min-height: 0;
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+/* ==========================================
+   CONVERSATION SIDEBAR
+========================================== */
+
+.mailer-sidebar {
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #101a29;
+  border-right: 1px solid rgba(255, 255, 255, .07);
+}
+
+.mailer-sidebar-heading {
+  height: 57px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.mailer-sidebar-heading > span {
+  color: #8993a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.mailer-sidebar-heading button {
+  width: 29px;
+  height: 29px;
+
+  color: #080b12;
+  background: #f3c94f;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.mailer-conversation-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.mailer-conversation {
+  width: 100%;
+  min-height: 78px;
+  padding: 12px 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  text-align: left;
+
+  color: #f5f6fa;
+  background: transparent;
+
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .045);
+
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.mailer-conversation:hover {
+  background: rgba(255, 255, 255, .035);
+}
+
+.mailer-conversation.active {
+  background: rgba(243, 201, 79, .075);
+  box-shadow: inset 3px 0 #f3c94f;
+}
+
+.mailer-avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: #f3c94f;
+  background: linear-gradient(145deg, #283956, #172338);
+
+  border: 1px solid rgba(243, 201, 79, .18);
+  border-radius: 13px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mailer-conversation-info {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mailer-conversation-info strong {
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.mailer-conversation-info small {
+  max-width: 175px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #8993a6;
+  font-size: 10px;
+}
+
+.mailer-conversation-date {
+  align-self: flex-start;
+  color: #69768c;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.mailer-sidebar-footer {
+  padding: 15px 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: #758198;
+  background: rgba(0, 0, 0, .12);
+
+  border-top: 1px solid rgba(255, 255, 255, .06);
+
+  font-size: 9px;
+}
+
+.mailer-sidebar-footer strong {
+  color: #aeb9ca;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+/* ==========================================
+   EMPTY CONVERSATIONS
+========================================== */
+
+.mailer-empty-conversations {
+  padding: 35px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  text-align: center;
+}
+
+.mailer-empty-icon {
+  color: #f3c94f;
+  font-size: 27px;
+}
+
+.mailer-empty-conversations strong {
+  font-size: 11px;
+}
+
+.mailer-empty-conversations small {
+  color: #8993a6;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   CHAT PANEL
+========================================== */
+
+.mailer-chat {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(35, 75, 145, .08),
+      transparent 55%
+    ),
+    #0d1522;
+}
+
+.mailer-chat-heading {
+  min-height: 65px;
+  padding: 10px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: rgba(17, 27, 43, .8);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.mailer-chat-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mailer-chat-heading strong {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.mailer-chat-heading small {
+  color: #8993a6;
+  font-size: 9px;
+}
+
+/* ==========================================
+   CHAT MESSAGES
+========================================== */
+
+.mailer-chat-messages {
+  min-height: 0;
+  flex: 1;
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  overflow-y: auto;
+}
+
+.mailer-message-row {
+  width: 100%;
+  display: flex;
+}
+
+.mailer-message-row.own {
+  justify-content: flex-end;
+}
+
+.mailer-message-row.received {
+  justify-content: flex-start;
+}
+
+.mailer-message-bubble {
+  max-width: min(75%, 430px);
+  padding: 12px 14px;
+
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 13px;
+}
+
+.mailer-message-row.own .mailer-message-bubble {
+  color: #111725;
+  background: #f3c94f;
+  border-color: rgba(243, 201, 79, .5);
+  border-bottom-right-radius: 4px;
+}
+
+.mailer-message-row.received .mailer-message-bubble {
+  color: #f5f6fa;
+  background: #19263a;
+  border-bottom-left-radius: 4px;
+}
+
+.mailer-message-bubble p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mailer-message-bubble small {
+  display: block;
+  margin-top: 7px;
+
+  opacity: .65;
+  font-size: 8px;
+  text-align: right;
+}
+
+/* ==========================================
+   EMPTY CHAT / WELCOME
+========================================== */
+
+.mailer-chat-empty,
+.mailer-welcome {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  text-align: center;
+}
+
+.mailer-chat-empty > span,
+.mailer-welcome-icon {
+  margin-bottom: 15px;
+  color: #f3c94f;
+  font-size: 35px;
+}
+
+.mailer-chat-empty strong,
+.mailer-welcome h3 {
+  font-size: 14px;
+}
+
+.mailer-chat-empty small,
+.mailer-welcome p {
+  margin-top: 8px;
+  color: #8993a6;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.mailer-welcome button {
+  margin-top: 20px;
+  padding: 11px 17px;
+
+  color: #111725;
+  background: #f3c94f;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================
+   COMPOSE AREA
+========================================== */
+
+.mailer-compose {
+  padding: 15px 18px;
+
+  background: #111b2b;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.mailer-compose label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #8993a6;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.mailer-compose input,
+.mailer-compose textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  color: #f5f6fa;
+  background: #0b1320;
+
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 8px;
+
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+
+  transition: border-color .2s ease;
+}
+
+.mailer-compose input {
+  height: 39px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  font-family: monospace;
+}
+
+.mailer-compose textarea {
+  min-height: 58px;
+  max-height: 110px;
+  padding: 11px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.mailer-compose input:focus,
+.mailer-compose textarea:focus {
+  border-color: rgba(243, 201, 79, .6);
+}
+
+.mailer-compose input::placeholder,
+.mailer-compose textarea::placeholder {
+  color: #647188;
+}
+
+.mailer-compose-bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.mailer-compose-bottom textarea {
+  flex: 1;
+}
+
+.mailer-compose-bottom button {
+  min-width: 88px;
+  height: 42px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #111725;
+  background: #f3c94f;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mailer-compose-bottom button:hover:not(:disabled) {
+  background: #ffda68;
+}
+
+.mailer-compose-bottom button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   FEEDBACK AND LOADING
+========================================== */
+
+.mailer-feedback {
+  margin-top: 9px;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mailer-feedback.error {
+  color: #ff8c8c;
+}
+
+.mailer-feedback.success {
+  color: #69dba3;
+}
+
+.mailer-loading-indicator {
+  padding: 7px 15px;
+
+  color: #a8b3c7;
+  background: #111b2b;
+
+  border-top: 1px solid rgba(255, 255, 255, .05);
+
+  font-size: 9px;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+  .mailer-floating-button {
+    top: auto;
+    right: 18px;
+    bottom: 22px;
+
+    width: 52px;
+    height: 52px;
+  }
+
+  .mailer-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .mailer-window {
+    width: 100%;
+    height: 92vh;
+    max-height: 92vh;
+    border-radius: 17px 17px 0 0;
+  }
+
+  .mailer-body {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+
+  .mailer-sidebar-heading {
+    padding: 0 10px;
+  }
+
+  .mailer-sidebar-heading > span {
+    font-size: 7px;
+    letter-spacing: .7px;
+  }
+
+  .mailer-conversation {
+    padding: 10px 7px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mailer-conversation .mailer-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 9px;
+  }
+
+  .mailer-conversation-info {
+    flex-basis: 100%;
+    padding-left: 2px;
+  }
+
+  .mailer-conversation-info strong {
+    font-size: 9px;
+  }
+
+  .mailer-conversation-info small {
+    max-width: 105px;
+    font-size: 8px;
+  }
+
+  .mailer-conversation-date {
+    display: none;
+  }
+
+  .mailer-sidebar-footer {
+    padding: 10px 7px;
+    font-size: 8px;
+  }
+
+  .mailer-sidebar-footer strong {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .mailer-chat-heading {
+    padding: 10px;
+  }
+
+  .mailer-chat-heading strong {
+    font-size: 9px;
+  }
+
+  .mailer-chat-messages {
+    padding: 13px 9px;
+  }
+
+  .mailer-message-bubble {
+    max-width: 90%;
+    padding: 10px;
+  }
+
+  .mailer-message-bubble p {
+    font-size: 10px;
+  }
+
+  .mailer-compose {
+    padding: 11px;
+  }
+
+  .mailer-compose-bottom {
+    gap: 7px;
+  }
+
+  .mailer-compose-bottom button {
+    min-width: 65px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mailer-body {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .mailer-header {
+    padding: 0 15px;
+  }
+
+  .mailer-compose-bottom button {
+    min-width: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mailer-overlay,
+  .mailer-window {
+    animation: none;
+  }
+
+  .mailer-floating-button,
+  .mailer-conversation,
+  .mailer-compose input,
+  .mailer-compose textarea {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   MAILER APPROVAL
+========================================= */
+
+.mailer-approval {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  margin: 0;
+  padding: 15px 22px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(24, 36, 56, 0.96),
+    rgba(17, 27, 44, 0.96)
+  );
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-left: 3px solid #6478f5;
+
+  animation: mailerApprovalAppear 0.3s ease;
+}
+
+.mailer-approval p {
+  margin: 0;
+  max-width: 420px;
+
+  color: #aab7ca;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.mailer-approval button {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 38px;
+  padding: 0 17px;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #6678f7, #5265e8);
+
+  border: 1px solid rgba(151, 164, 255, 0.3);
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(82, 101, 232, 0.2);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mailer-approval button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7888ff, #6275f5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(82, 101, 232, 0.3);
+}
+
+.mailer-approval button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.mailer-approval button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Approval animation */
+@keyframes mailerApprovalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .mailer-approval {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .mailer-approval p {
+    max-width: 100%;
+  }
+
+  .mailer-approval button {
+    width: 100%;
+  }
+}

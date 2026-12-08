@@ -9,3 +9,46 @@
   color: #667187;
   font-size: 11px;
 }
+
+
+.footer-contact-link {
+  background: transparent;
+  border: none;
+  color: #8993a6;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.footer-contact-link:hover {
+  color: #f3c94f;
+}
+
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-contact-link {
+  background: transparent;
+  border: none;
+  color: #8993a6;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.footer-contact-link:hover {
+  color: #f3c94f;
+}
+
+@media (max-width: 600px) {
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

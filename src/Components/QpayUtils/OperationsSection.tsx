@@ -25,7 +25,7 @@ export const OperationsSection: React.FC<OperationsSectionProps> = ({
           onClick={() => onOpenOperation("deposit")}
         >
           <span className="operation-icon gold">↓</span>
-          <strong>Deposit TQDAY</strong>
+          <strong>Deposit TQDAY/CRDT/tusd8</strong>
           <small>Add funds to your Qpay account</small>
         </button>
 
@@ -34,7 +34,7 @@ export const OperationsSection: React.FC<OperationsSectionProps> = ({
           onClick={() => onOpenOperation("withdraw")}
         >
           <span className="operation-icon blue">↗</span>
-          <strong>Withdraw TQDAY</strong>
+          <strong>Withdraw TQDAY/CRDT/tusd8</strong>
           <small>Return funds to your connected wallet</small>
         </button>
 

@@ -2,7 +2,7 @@
 import React from "react";
 import "../Styles/QpayNav.css";
 
-type Page = "home" | "features" | "about" | "security";
+export type Page = "home" | "features" | "about" | "security" | "contact"  | "track";
 
 interface QpayNavProps {
   currentPage: Page;
@@ -22,6 +22,7 @@ const QpayNav: React.FC<QpayNavProps> = ({
     { label: "Features", page: "features" },
     { label: "About", page: "about" },
     { label: "Security", page: "security" },
+    
   ];
 
   return (
