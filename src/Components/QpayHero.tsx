@@ -185,7 +185,7 @@ const QpayHero: React.FC<QpayHeroProps> = ({
               <span>Available balance</span>
 
               <div>
-                $<strong>2,450</strong><small>.00</small>
+                $tsud8 <strong>2,450</strong><small>.00</small>
               </div>
 
               <span className="balance-change">
@@ -214,7 +214,7 @@ const QpayHero: React.FC<QpayHeroProps> = ({
                 </div>
 
                 <div className="preview-transaction-amount">
-                  <strong>+$250.00</strong>
+                  <strong>+$tsud8 250.00</strong>
                   <small>Completed</small>
                 </div>
               </div>
@@ -231,7 +231,7 @@ const QpayHero: React.FC<QpayHeroProps> = ({
                 </div>
 
                 <div className="preview-transaction-amount">
-                  <strong>-$75.00</strong>
+                  <strong>-$tsud8 75.00</strong>
                   <small>Completed</small>
                 </div>
               </div>
@@ -248,7 +248,7 @@ const QpayHero: React.FC<QpayHeroProps> = ({
                 </div>
 
                 <div className="preview-transaction-amount">
-                  <strong>-$40.00</strong>
+                  <strong>-$tsud8 40.00</strong>
                   <small>Completed</small>
                 </div>
               </div>

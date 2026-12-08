@@ -105,8 +105,21 @@ export const TransferModal: React.FC<TransferModalProps> = ({
           Select Asset
         </label>
 
-        <select
+        {/* <select
           id="transfer-asset"
+          value={asset}
+          onChange={(event) =>
+            setAsset(event.target.value as WalletAsset)
+          }
+          disabled={transferProcessing}
+        >
+          <option value="QPAY">QPAY (native tQDAY)</option>
+          <option value="CRDT">CRDT</option>
+          <option value="TUSD8">tUSDT8</option>
+        </select> */}
+
+         <select
+          id="wallet-asset"
           value={asset}
           onChange={(event) =>
             setAsset(event.target.value as WalletAsset)

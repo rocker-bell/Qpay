@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import  supabase  from "../utils/supabase.ts"
 import "../Styles/Contact.css";
 
-const CONTACT_EMAIL = "YOUR_SUPPORT_EMAIL@example.com";
+const CONTACT_EMAIL = "Qpayofficial@proton.me";
 
 const Contact: React.FC = () => {
   const [form, setForm] = useState({

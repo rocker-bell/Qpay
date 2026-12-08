@@ -694,3 +694,66 @@ export async function getMailerUserAccount(): Promise<Address> {
     functionName: "userAccount",
   });
 }
+
+
+// GET CURRENT MAILER ALLOWANCE
+
+export async function getMailerAllowance(
+  address: Address
+): Promise<bigint> {
+  return publicClient.readContract({
+    address: USER_ACCOUNT_ADDRESS,
+    abi: userAccountAbi,
+    functionName: "applicationAllowances",
+    args: [address, MAILER_ADDRESS],
+  });
+}
+
+// APPROVE MAILER TO SPEND INTERNAL CRDT
+
+// messageCount = number of messages the user wants to authorize.
+// Default: 1 message.
+
+export async function approveMailer(
+  provider: EIP1193Provider,
+  address: Address,
+  messageCount: number = 1
+): Promise<`0x${string}`> {
+  const walletClient = await verifyNetwork(provider, address);
+
+  if (!Number.isInteger(messageCount) || messageCount < 1) {
+    throw new Error("Message count must be at least 1.");
+  }
+
+  const registered = await isMailerUserRegistered(address);
+
+  if (!registered) {
+    throw new Error("Your wallet is not registered with QPay.");
+  }
+
+  const authorized = await publicClient.readContract({
+    address: USER_ACCOUNT_ADDRESS,
+    abi: userAccountAbi,
+    functionName: "authorizedApplications",
+    args: [MAILER_ADDRESS],
+  });
+
+  if (!authorized) {
+    throw new Error("Mailer is not authorized by UserAccount.");
+  }
+
+  const paymentInfo = await getMailerPaymentInfo();
+
+  const approvalAmount =
+    paymentInfo.totalCost * BigInt(messageCount);
+
+  const hash = await walletClient.writeContract({
+    address: USER_ACCOUNT_ADDRESS,
+    abi: userAccountAbi,
+    functionName: "approveApplication",
+    args: [MAILER_ADDRESS, approvalAmount],
+    account: address,
+  });
+
+  return hash;
+}

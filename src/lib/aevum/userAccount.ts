@@ -257,6 +257,33 @@ export const userAccountAbi = [
     inputs: [{ name: "token", type: "address" }],
     outputs: [{ type: "uint256" }],
   },
+  {
+  type: "function",
+  name: "approveApplication",
+  stateMutability: "nonpayable",
+  inputs: [
+    { name: "application", type: "address" },
+    { name: "amount", type: "uint256" },
+  ],
+  outputs: [],
+},
+{
+  type: "function",
+  name: "applicationAllowances",
+  stateMutability: "view",
+  inputs: [
+    { name: "", type: "address" },
+    { name: "", type: "address" },
+  ],
+  outputs: [{ name: "", type: "uint256" }],
+},
+{
+  type: "function",
+  name: "authorizedApplications",
+  stateMutability: "view",
+  inputs: [{ name: "", type: "address" }],
+  outputs: [{ name: "", type: "bool" }],
+},
 ] as const;
 
 // ==========================================

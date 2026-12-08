@@ -48,7 +48,15 @@ export const OperationModal: React.FC<OperationModalProps> = ({
   const symbol = ASSET_LABELS[asset];
 
   return (
-    <div className="wallet-overlay" onClick={onClose}>
+    // <div className="wallet-overlay" onClick={onClose}>
+    <div
+          className="wallet-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              onClose();
+            }
+          }}
+        >
       <div
         className="wallet-modal"
         onClick={(event) => event.stopPropagation()}
@@ -56,7 +64,7 @@ export const OperationModal: React.FC<OperationModalProps> = ({
         <button
           className="modal-close"
           onClick={onClose}
-          disabled={processing}
+          // disabled={processing}
           aria-label="Close modal"
         >
           ×
@@ -122,7 +130,7 @@ export const OperationModal: React.FC<OperationModalProps> = ({
           <div className="wallet-error">{transactionError}</div>
         )}
 
-        {transactionHash && (
+        {/* {transactionHash && (
           <div className="wallet-security">
             <strong>Transaction submitted successfully!</strong>
             <p>Transaction hash:</p>
@@ -135,7 +143,26 @@ export const OperationModal: React.FC<OperationModalProps> = ({
               View transaction ↗
             </a>
           </div>
-        )}
+        )} */}
+        {transactionHash && (
+            <div className="wallet-security">
+              <strong>
+                {processing
+                  ? "Transaction submitted — awaiting confirmation"
+                  : "Transaction confirmed"}
+              </strong>
+
+              <p>Transaction hash:</p>
+
+              <a
+                href={`${EXPLORER_TX_BASE_URL}/${transactionHash}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View transaction ↗
+              </a>
+            </div>
+          )}
 
         <button
           className="metamask-btn"
@@ -152,9 +179,11 @@ export const OperationModal: React.FC<OperationModalProps> = ({
             </strong>
 
             <small>
+              <small>
               {processing
-                ? "Waiting for blockchain confirmation"
+                ? "Transaction submitted. You can check its status in the explorer."
                 : "MetaMask secure transaction"}
+            </small>
             </small>
           </span>
 
